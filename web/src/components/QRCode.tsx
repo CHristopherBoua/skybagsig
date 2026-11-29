@@ -1,0 +1,6 @@
+export const QR_IMAGE =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABdklEQVR4nO2aS27DMAxEHysDWSpADtCjyEdXjtIb2MsCKqYLSQmSTbvxJzG5MGL7AR6MKYYibOLvuH78AwKnnHLKKaf2TlmLAZgHbJz7lXFTXYegkiRpAhtjQZkgSdIjtb6uQ1Bzy3Hl2QyAtgw21nUsKpa1n+hUDTM7ycYVn+hUlJQB5X5HUnmm1tf1zlQr6dda4wOWpgvAj22r6whU9f4+WBB8G8THUcNe1b8DZWPt6tsqUAZsvCf/vtW/KkVr46PUC3yQcm/ya+Of96r+talec+ahWPt1wdLXSZbkeb8oVfO+b2QLpClIOaoePO8XpJr3mqi2Q3W8QFLpb2av6l+b6t73qI7n2EY57v2CVP+vrRHqCpCmcEt+935h6jbHBMDss8DVZ2nrUH2OaXYG6ct8X7s61Ut96JV/J7rekRqezo0IlnJBVwuylLfRdQSqex8FzG2yI+ZLsTSdfW+1JPXc57T+fsJnCotT5t9GOeWUU04dgvoFit3oFzIfUJ0AAAAASUVORK5CYII=";
+
+export default function QRCode() {
+  return <img src={QR_IMAGE} alt="Code QR de démonstration" />;
+}
