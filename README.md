@@ -1,25 +1,43 @@
 # Sky Baggage Signature
 
-Service premium de bagages aériens : achat de kilos supplémentaires, revente de franchises bagage entre voyageurs et suivi des bagages.
+Service premium de bagages aériens : achat de kilos de bagages supplémentaires, revente des kilos inutilisés, identification des bagages par QR code et suivi de leur acheminement. Le service ne vend ni billets ni valises.
 
-> **État actuel : maquette.** Seul le site web existe, sous forme de démonstration interactive. Aucune compagnie aérienne n'est reliée, aucun paiement n'est effectué. Le backend, la base de données et l'application mobile restent à construire.
+> **État actuel : maquette.** Seul le site web existe, sous forme de démonstration interactive où tout est simulé. Le back-end, la base de données, l'application mobile, l'administration et l'espace agents restent à construire.
 
-## Surfaces
+## Références
 
-| Surface | Public | Technologie | Dossier | État |
-|---|---|---|---|---|
-| Site | Voyageurs, partenaires | Next.js 16 | [`web/`](web/) | Maquette |
-| Application mobile | Voyageurs | Flutter | `mobile/` | À créer |
-| Espace agent | Agents aéroport (scan, suivi) | Next.js et Flutter | `web/`, `mobile/` | Maquette |
-| API | Toutes les surfaces | Python, FastAPI | `backend/` | À créer |
-| Base de données | — | PostgreSQL | `backend/` (migrations) | À créer |
+- [Cahier des charges v1.2](docs/cahier-des-charges.md) : périmètre fonctionnel, sécurité, hébergement, planning (105 jours), recette.
+- [ADR 0001 — Stack technique](docs/adr/0001-stack-technique.md) : choix de la stack.
+
+## Périmètre
+
+- **8 pays :** Côte d'Ivoire, Ghana, Burkina Faso, Sénégal, Libéria, Cameroun, Angola, Guinée équatoriale. Les aéroports seront validés avant activation.
+- **4 langues :** français, anglais, espagnol, portugais.
+- **7 profils :** visiteur, acheteur, vendeur, agent, partenaire, support, administrateur.
+- **Offres :** Économique 12 ou 23 kg, Business 18 ou 32 kg, avec une assurance bagage de 5 € par acheteur.
+
+## Supports
+
+| Support | Technologie | Dossier | État |
+|---|---|---|---|
+| Site responsive | Next.js 16 | [`web/`](web/) | Maquette |
+| Applications iOS et Android | React Native (Expo) | `mobile/` | À créer |
+| Interface agents (`agents.`) | Next.js | `web/` | Maquette partielle |
+| Espace partenaires | Next.js | `web/` | À créer |
+| Administration (`admin.`) | Next.js | `web/` | À créer |
+| API (`api.`) | NestJS | `backend/` | À créer |
+| Base de données | PostgreSQL (Prisma) | `backend/` | À créer |
 
 ## Stack
 
-- **Web** : Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion
-- **Mobile** : Flutter (Dart)
-- **Backend** : Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic
-- **Base de données** : PostgreSQL
+- **Web :** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
+- **Mobile :** React Native avec Expo, TypeScript, une seule base de code pour iOS et Android
+- **Back-end :** Node.js, NestJS, TypeScript, API REST documentée en OpenAPI, Prisma, BullMQ et Redis
+- **Base de données :** PostgreSQL
+- **Intégrations :** Stripe (paiement), FCM (push), Twilio (SMS, WhatsApp), SendGrid (e-mail)
+- **Hébergement :** VPS de production et de recette, Docker, Nginx, Cloudflare, GitHub Actions
+
+Identité visuelle : bleu foncé `#081F32`, doré `#C7A362`, ivoire `#F7F4EF`.
 
 ## Démarrage
 
@@ -38,28 +56,31 @@ Ouvrir [http://localhost:3000](http://localhost:3000). Détails dans [web/README
 ```
 .claude/agents/     Équipe d'agents de développement
 .github/            Modèles d'issue et de pull request
-docs/               Règles de travail : tâches, Definition of Done, ADR
-web/                Site Next.js (maquette)
-mobile/             Application Flutter (à venir)
-backend/            API Python et migrations (à venir)
+docs/               Cahier des charges, ADR, Definition of Done, workflow des tâches
+web/                Site, administration, espaces agents et partenaires (Next.js)
+mobile/             Applications iOS et Android (Expo, à venir)
+backend/            API NestJS et migrations Prisma (à venir)
 ```
 
 ## Équipe
 
 Le projet s'appuie sur des agents Claude Code définis dans [`.claude/agents/`](.claude/agents/). Chacun a le profil d'un senior avec plus de 10 ans d'expérience.
 
-| Agent | Rôle | Modifie le code |
-|---|---|---|
-| `tech-lead` | Architecture, découpage, contrats d'API, décision de livraison | Non |
-| `frontend-nextjs` | Site web Next.js | Oui |
-| `mobile-flutter` | Application mobile Flutter | Oui |
-| `backend-python` | API FastAPI et logique métier | Oui |
-| `database-postgres` | Schéma, migrations, performance, RGPD | Oui |
-| `devops-sre` | Docker, CI/CD, déploiement, observabilité | Oui |
-| `code-reviewer` | Relecture des modifications | Non |
-| `qa-engineer` | Stratégie et écriture des tests | Oui (tests) |
-| `security-engineer` | Revue de sécurité, menaces, conformité | Non |
-| `pentester` | Tests d'intrusion sur les environnements locaux et de recette uniquement | Non |
+| Agent | Rôle | Modifie le code | Modèle |
+|---|---|---|---|
+| `tech-lead` | Architecture, découpage, contrats d'API, ADR, décision de livraison | Non | `opus` |
+| `ui-ux-designer` | Écrans et états, design system, parcours, accessibilité | Oui (tokens, composants) | `sonnet` |
+| `frontend-nextjs` | Site, administration, espaces agents et partenaires | Oui | `sonnet` |
+| `mobile-expo` | Applications iOS et Android | Oui | `sonnet` |
+| `backend-nestjs` | API, logique métier, Stripe, Twilio, SendGrid, FCM | Oui | `opus` |
+| `database-postgres` | Schéma, migrations, concurrence, données personnelles | Oui | `opus` |
+| `devops-sre` | Docker, CI/CD, VPS, Cloudflare, sauvegardes, supervision | Oui | `sonnet` |
+| `code-reviewer` | Relecture des modifications | Non | `opus` |
+| `qa-engineer` | Tests automatisés et recette | Oui (tests) | `sonnet` |
+| `security-engineer` | Revue de sécurité, menaces, conformité | Non | `opus` |
+| `pentester` | Tests d'intrusion, en local et en recette uniquement | Non | `opus` |
+
+Le choix du modèle selon la complexité de la tâche est décrit dans [CLAUDE.md](CLAUDE.md).
 
 Exemple d'utilisation dans Claude Code : « utilise `tech-lead` pour planifier l'API d'achat de kilos ».
 

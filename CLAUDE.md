@@ -2,6 +2,8 @@
 
 Lire [README.md](README.md) pour le projet, [docs/workflow-taches.md](docs/workflow-taches.md) pour le cycle des tâches.
 
+Le [cahier des charges](docs/cahier-des-charges.md) est la référence fonctionnelle. La stack est fixée par l'[ADR 0001](docs/adr/0001-stack-technique.md) : Next.js, React Native (Expo), NestJS, PostgreSQL.
+
 ## Règle de fin de tâche
 
 Une tâche n'est terminée que si tous les critères applicables de [docs/definition-of-done.md](docs/definition-of-done.md) sont remplis. Avant de déclarer une tâche finie :
@@ -24,8 +26,8 @@ Choisir le modèle selon la complexité et le risque de la tâche, pas selon l'a
 
 Modèle par défaut de chaque agent, fixé dans le champ `model` de `.claude/agents/*.md` :
 
-- `opus` : `tech-lead`, `backend-python`, `database-postgres`, `code-reviewer`, `security-engineer`, `pentester`
-- `sonnet` : `frontend-nextjs`, `mobile-flutter`, `qa-engineer`, `devops-sre`
+- `opus` : `tech-lead`, `backend-nestjs`, `database-postgres`, `code-reviewer`, `security-engineer`, `pentester`
+- `sonnet` : `ui-ux-designer`, `frontend-nextjs`, `mobile-expo`, `qa-engineer`, `devops-sre`
 
 Règles :
 
@@ -40,3 +42,4 @@ Règles :
 - Next.js 16 : lire `web/node_modules/next/dist/docs/` avant d'utiliser une API Next. Voir `web/AGENTS.md`.
 - Aucun secret dans le dépôt.
 - Aucun montant en flottant.
+- Ne jamais inventer une règle commerciale encore ouverte (section H du cahier des charges : prix, commissions, devises, remboursements…). La rendre paramétrable et la signaler.
