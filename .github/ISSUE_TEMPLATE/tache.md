@@ -27,7 +27,7 @@ assignees: ""
 
 ## Agent responsable
 
-<!-- frontend-nextjs, mobile-flutter, backend-python, database-postgres, devops-sre -->
+<!-- ui-ux-designer, frontend-nextjs, mobile-expo, backend-nestjs, database-postgres, devops-sre -->
 
 ## Revue sécurité requise ?
 

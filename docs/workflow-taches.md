@@ -34,8 +34,9 @@ Les tâches vivent dans les issues GitHub du dépôt, avec un tableau GitHub Pro
 ## Rôle des agents
 
 1. `tech-lead` rédige ou valide la fiche et vérifie qu'elle est prête.
-2. L'agent de développement (`frontend-nextjs`, `mobile-flutter`, `backend-python`, `database-postgres`, `devops-sre`) réalise la tâche.
-3. `code-reviewer` relit. `security-engineer` relit si la tâche touche à l'authentification, aux paiements, aux données personnelles ou aux droits.
-4. `qa-engineer` valide les critères d'acceptation.
-5. `pentester` teste la recette avant une livraison sensible.
-6. `tech-lead` déclare la version livrable.
+2. `ui-ux-designer` spécifie l'écran et ses états si la tâche a une interface.
+3. L'agent de développement (`frontend-nextjs`, `mobile-expo`, `backend-nestjs`, `database-postgres`, `devops-sre`) réalise la tâche.
+4. `code-reviewer` relit. `security-engineer` relit si la tâche touche à l'authentification, aux paiements, aux données personnelles ou aux droits.
+5. `qa-engineer` valide les critères d'acceptation.
+6. `pentester` teste la recette avant une livraison sensible.
+7. `tech-lead` déclare la version livrable.
