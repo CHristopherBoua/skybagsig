@@ -6,7 +6,7 @@
 
 ## Contexte
 
-L'identité du client est bleu foncé `#081F32`, doré `#C7A362` et ivoire `#F7F4EF`. La maquette utilise d'autres valeurs (`#060f1a`, `#0b1a2b`, `#b59352`, `#e1b870`, `#01162a`) et environ 230 couleurs littérales dans `globals.css`. L'issue #2 demande deux ambiances (nuit pour les pages vitrines, ivoire pour la lecture et les formulaires) et interdit toute couleur en dur. Le doré sur ivoire mesure 2,16:1, sous le seuil AA. Le mobile Expo réutilisera ces jetons plus tard.
+L'identité du client est bleu foncé `#081F32`, doré `#C7A362` et ivoire `#F7F4EF`. La maquette utilise d'autres valeurs (`#060f1a`, `#0b1a2b`, `#b59352`, `#e1b870`, `#01162a`) et environ 250 couleurs littérales dans `globals.css` (136 hexadécimales, 116 `rgb` ou `rgba`). L'issue #2 demande deux ambiances (nuit pour les pages vitrines, ivoire pour la lecture et les formulaires) et interdit toute couleur en dur. Le doré sur ivoire mesure 2,16:1, sous le seuil AA. Le mobile Expo réutilisera ces jetons plus tard.
 
 ## Options
 
