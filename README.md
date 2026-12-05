@@ -43,7 +43,7 @@ Identité visuelle : bleu foncé `#081F32`, doré `#C7A362`, ivoire `#F7F4EF`.
 
 ## Démarrage
 
-Seul le site web se lance pour l'instant. Prérequis : Node.js 20+.
+Seul le site web se lance pour l'instant. Prérequis : Node.js 22.22.2+ (ou 24.15+), voir `.nvmrc`.
 
 ```bash
 cd web
