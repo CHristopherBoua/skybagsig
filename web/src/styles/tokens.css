@@ -23,6 +23,12 @@
 /* `static` : toutes les variables sont émises, même sans utilitaire
    Tailwind correspondant, car les jetons sémantiques les lisent via var(). */
 @theme static {
+  /* Les échelles de tailles et de rayons de Tailwind sont remises à zéro :
+     seuls les échelons ci-dessous existent (pas de text-5xl ni de rounded-2xl
+     qui casseraient l'ordre de l'échelle). */
+  --text-*: initial;
+  --radius-*: initial;
+
   /* Couleurs de marque (cahier des charges, section B) :
      navy-900 = #081F32, gold-500 = #C7A362, ivory-50 = #F7F4EF.
      Les autres échelons sont dérivés pour les surfaces, lignes et états ;
@@ -44,12 +50,14 @@
   --color-ivory-100: #efe9df;
   --color-ivory-200: #e3dacb;
 
-  /* Gris bleutés neutres, pour textes secondaires et bordures de champs. */
-  --color-slate-300: #a9b6c2;
-  --color-slate-400: #8a9aa9;
-  --color-slate-500: #6b7c8d;
-  --color-slate-600: #5a6a79;
-  --color-slate-700: #4a5b6b;
+  /* Gris bleutés neutres, pour textes secondaires et bordures de champs.
+     Nommés « steel » pour ne pas se mêler à la palette `slate` de Tailwind
+     (slate-50 à 950), qui reste celle de Tailwind. */
+  --color-steel-300: #a9b6c2;
+  --color-steel-400: #8a9aa9;
+  --color-steel-500: #6b7c8d;
+  --color-steel-600: #5a6a79;
+  --color-steel-700: #4a5b6b;
 
   /* Couleurs fonctionnelles (erreur, succès, alerte). Proposition à valider :
      le dossier d'identité n'en définit pas. */
@@ -107,7 +115,9 @@
   --space-section: clamp(4rem, 8vw, 7rem);
   --space-gutter: clamp(1rem, 4vw, 1.5rem);
   --container-page: 73.75rem;
-  --container-prose: 42.5rem;
+  /* Largeur de texte courant : `max-w-reading`. Le nom `prose` est évité car
+     `max-w-prose` est un utilitaire statique de Tailwind (65ch). */
+  --container-reading: 42.5rem;
 
   /* Rayons. */
   --radius-xs: 0.25rem;
@@ -117,7 +127,7 @@
   --radius-xl: 1.375rem;
   --radius-pill: 62.4375rem;
 
-  /* Ombres. Les ombres de la maquette sont des noirs profonds adaptés au
+  /* Ombres brutes (utilitaires shadow-night-*, shadow-ivory-*). Les ombres de la maquette sont des noirs profonds adaptés au
      fond nuit ; celles de l'ambiance ivoire sont plus légères et bleutées. */
   --shadow-night-sm: 0 8px 24px rgb(0 0 0 / 0.25);
   --shadow-night-md: 0 24px 50px rgb(0 0 0 / 0.35);
@@ -160,26 +170,41 @@
   --surface: var(--color-navy-900);
   --surface-raised: var(--color-navy-800);
   --surface-sunken: var(--color-navy-950);
+  /* Fond d'une carte survolée. Texte, texte secondaire et texte doré y sont
+     mesurés ; un champ n'y est pas autorisé (bordure et texte indicatif
+     sous le seuil sur ce fond). */
+  --surface-hover: var(--color-navy-700);
   --surface-overlay: rgb(5 21 33 / 0.8);
 
   --text: var(--color-ivory-50);
-  --text-muted: var(--color-slate-300);
+  --text-muted: var(--color-steel-300);
   --text-on-accent: var(--color-navy-900);
-  --text-placeholder: var(--color-slate-400);
+  --text-placeholder: var(--color-steel-400);
 
   /* Aplats et décor : le doré de marque. */
   --accent: var(--color-gold-500);
   --accent-hover: var(--color-gold-300);
+  /* Indicateur d'état d'un composant (case cochée, onglet actif, barre de
+     progression, jour sélectionné) : 3:1 minimum contre la surface. */
+  --accent-strong: var(--color-gold-500);
+  --text-on-accent-strong: var(--color-navy-900);
   /* Texte, icône ou lien doré posé sur la surface : même doré sur nuit. */
   --accent-on-surface: var(--color-gold-500);
   --link: var(--color-gold-500);
   --link-hover: var(--color-gold-300);
 
+  /* Bouton signature en nuit : aplat doré, libellé bleu nuit, avion et filet
+     bleu nuit. */
+  --signature-bg: var(--color-gold-500);
+  --signature-bg-hover: var(--color-gold-300);
+  --signature-text: var(--color-navy-900);
+  --signature-icon: var(--color-navy-900);
+
   /* Lignes décoratives (séparateurs, cadres de cartes). */
   --line: rgb(199 163 98 / 0.25);
   --line-soft: rgb(247 244 239 / 0.1);
   /* Bordure d'un composant d'interface (champ, case) : 3:1 minimum. */
-  --line-strong: var(--color-slate-500);
+  --line-strong: var(--color-steel-500);
 
   --focus: var(--color-gold-500);
 
@@ -187,9 +212,9 @@
   --success: var(--color-success-300);
   --warning: var(--color-warning-300);
 
-  --shadow-sm: var(--shadow-night-sm);
-  --shadow-md: var(--shadow-night-md);
-  --shadow-lg: var(--shadow-night-lg);
+  --elevation-sm: var(--shadow-night-sm);
+  --elevation-md: var(--shadow-night-md);
+  --elevation-lg: var(--shadow-night-lg);
 }
 
 /* Ambiance ivoire : lecture et formulaires (réservation, suivi, aide, légal). */
@@ -199,24 +224,38 @@
   --surface: var(--color-ivory-50);
   --surface-raised: var(--color-ivory-25);
   --surface-sunken: var(--color-ivory-100);
+  --surface-hover: var(--color-ivory-100);
   --surface-overlay: rgb(8 31 50 / 0.5);
 
   --text: var(--color-navy-900);
-  --text-muted: var(--color-slate-700);
+  --text-muted: var(--color-steel-700);
   --text-on-accent: var(--color-navy-900);
-  --text-placeholder: var(--color-slate-600);
+  --text-placeholder: var(--color-steel-600);
 
-  /* L'aplat doré de marque reste utilisable (bouton signature, forme). */
+  /* L'aplat doré de marque (2,16:1 contre l'ivoire) ne sert qu'au décor en
+     ivoire : formes, filets non porteurs de sens. Il ne porte ni un état
+     (voir --accent-strong), ni la limite d'un composant, ni un texte. */
   --accent: var(--color-gold-500);
   --accent-hover: var(--color-gold-600);
+  /* Indicateur d'état en ivoire : bleu nuit (15,28:1 contre la surface). */
+  --accent-strong: var(--color-navy-900);
+  --text-on-accent-strong: var(--color-ivory-50);
   /* Doré foncé obligatoire pour tout texte ou icône doré sur ivoire. */
   --accent-on-surface: var(--color-gold-700);
   --link: var(--color-gold-700);
   --link-hover: var(--color-navy-900);
 
+  /* Bouton signature en ivoire : aplat bleu nuit, libellé ivoire, avion et
+     filet dorés (7,06:1 sur le bleu nuit). Le doré ne porte plus la limite
+     du bouton. */
+  --signature-bg: var(--color-navy-900);
+  --signature-bg-hover: var(--color-navy-800);
+  --signature-text: var(--color-ivory-50);
+  --signature-icon: var(--color-gold-500);
+
   --line: rgb(8 31 50 / 0.14);
   --line-soft: rgb(8 31 50 / 0.08);
-  --line-strong: var(--color-slate-500);
+  --line-strong: var(--color-steel-500);
 
   --focus: var(--color-navy-900);
 
@@ -224,18 +263,24 @@
   --success: var(--color-success-700);
   --warning: var(--color-warning-700);
 
-  --shadow-sm: var(--shadow-ivory-sm);
-  --shadow-md: var(--shadow-ivory-md);
-  --shadow-lg: var(--shadow-ivory-lg);
+  --elevation-sm: var(--shadow-ivory-sm);
+  --elevation-md: var(--shadow-ivory-md);
+  --elevation-lg: var(--shadow-ivory-lg);
 }
 
-/* Les jetons sémantiques deviennent des utilitaires Tailwind (bg-surface,
+/* Les durées et le décalage ne forment pas d'utilitaires nommés (Tailwind 4 n'a
+   pas d'espace de noms --duration-*) : écrire duration-(--duration-base),
+   delay-(--duration-fast), translate-y-(--motion-distance). Une valeur comme
+   duration-300 n'est pas réduite par prefers-reduced-motion.
+
+   Les jetons sémantiques deviennent des utilitaires Tailwind (bg-surface,
    text-muted, border-line…). `inline` garde la référence var(--surface), qui
    se résout dans l'ambiance du composant et non à la racine. */
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
   --color-surface-overlay: var(--surface-overlay);
   --color-content: var(--text);
   --color-content-muted: var(--text-muted);
@@ -243,6 +288,15 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-on-surface);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent-strong: var(--text-on-accent-strong);
+  --color-signature: var(--signature-bg);
+  --color-signature-hover: var(--signature-bg-hover);
+  --color-on-signature: var(--signature-text);
+  --color-signature-icon: var(--signature-icon);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-placeholder: var(--text-placeholder);
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
   --color-line-strong: var(--line-strong);
@@ -250,9 +304,9 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --shadow-raised-sm: var(--shadow-sm);
-  --shadow-raised-md: var(--shadow-md);
-  --shadow-raised-lg: var(--shadow-lg);
+  --shadow-raised-sm: var(--elevation-sm);
+  --shadow-raised-md: var(--elevation-md);
+  --shadow-raised-lg: var(--elevation-lg);
 }
 
 /* ------------------------------------------------------------------ */
