@@ -2,6 +2,8 @@
 
 Source unique des couleurs, typographies, espacements, rayons, ombres et animations du site Sky Baggage Signature. Fichier de code : [`web/src/styles/tokens.css`](../../web/src/styles/tokens.css). Décision : ADR 0003 (jetons du design system). Tâche : #9, lot 1.
 
+Composants de structure (en-tête, pied de page, bandeau de cookies…) : [`composants-structure.md`](composants-structure.md).
+
 Statut : proposition à valider par le client (voir « Écarts avec la maquette »). Les jetons ne sont pas encore appliqués : l'import dans `globals.css` et la migration des couleurs en dur sont la tâche 11 (#18).
 
 ## 1. Principes
