@@ -36,4 +36,4 @@ assignees: ""
 
 ## Definition of Done
 
-Voir [docs/definition-of-done.md](../../docs/definition-of-done.md). La tâche n'est terminée que si tous les critères communs, ceux de la stack et ceux du type de tâche sont remplis.
+Voir [docs/definition-of-done.md](https://github.com/CHristopherBoua/skybagsig/blob/main/docs/definition-of-done.md). La tâche n'est terminée que si tous les critères communs, ceux de la stack et ceux du type de tâche sont remplis.
