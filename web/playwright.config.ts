@@ -1,11 +1,12 @@
 import { defineConfig } from "@playwright/test";
 
-const PORT = 3103;
+// Port propre aux tests E2E ; E2E_PORT permet d'en changer (plusieurs worktrees en parallèle).
+const PORT = Number(process.env.E2E_PORT ?? 3103);
 
 export default defineConfig({
   testDir: "./tests/e2e",
   outputDir: "./test-results",
-  snapshotPathTemplate: "{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}",
+  snapshotPathTemplate: "{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}-{platform}{ext}",
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   timeout: 60_000,
   fullyParallel: false,
@@ -22,7 +23,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    // Jamais en CI ; hors CI, uniquement sur demande explicite : un serveur oublié testerait un autre code.
+    reuseExistingServer: !process.env.CI && process.env.E2E_REUSE_SERVER === "1",
     timeout: 300_000,
   },
   projects: [
