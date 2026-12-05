@@ -61,7 +61,7 @@ Les rapports (`playwright-report/`, `test-results/`, `coverage/`) ne sont pas ve
 
 **Poids.** Les trois captures pleine page pèsent environ 8 Mo (PNG sans perte, 1440, 768 et 375 px de large pour 6 000 à 10 000 px de haut). Une recompression sans perte ne gagne que 7 % ; réduire davantage obligerait à perdre de la fidélité (palette, hauteur limitée). Chaque régénération ajoute donc ce poids à l'historique Git. Git LFS est une option, à décider par `tech-lead` (hors de cette PR).
 
-**Violations axe connues.** `tests/e2e/accueil.spec.ts` liste les violations préexistantes (`VIOLATIONS_CONNUES`, issue #32), au besoin limitées à une largeur. Toute autre violation fait échouer le test, et une violation connue qui n'apparaît plus aussi : il faut alors retirer l'entrée.
+**Violations axe connues.** `tests/e2e/accueil.spec.ts` peut tolérer temporairement des violations (`VIOLATIONS_CONNUES`, au besoin limitées à une largeur), chacune avec son issue de suivi. La liste est vide depuis la correction de #32 : toute violation fait échouer le test. Une violation tolérée qui n'apparaît plus fait aussi échouer le test : il faut alors retirer l'entrée.
 
 ### Couverture
 

@@ -132,7 +132,7 @@ export default function SiteHeader({ current, onNavigate }: SiteHeaderProps) {
               className="navitem lang"
               aria-expanded={openMenu === "lang"}
               aria-haspopup="true"
-              aria-label="Langue : français"
+              aria-label="FR, langue : français"
               onClick={() => toggle("lang")}
             >
               <span className="flag" aria-hidden="true" />

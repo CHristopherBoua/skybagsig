@@ -388,7 +388,9 @@ function marquee() {
     </span>
   ));
   return (
-    <div className="marquee" aria-label={`Destinations de la démonstration : ${routes.join(", ")}`}>
+    <div className="marquee">
+      {/* Texte lu une seule fois par les lecteurs d'écran ; la bande défilante, dupliquée, reste décorative. */}
+      <p className="sr-only">Destinations de la démonstration : {routes.join(", ")}</p>
       <div className="marquee-track" aria-hidden="true">
         {row}
         {row}
