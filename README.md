@@ -8,6 +8,8 @@ Service premium de bagages aériens : achat de kilos de bagages supplémentaires
 
 - [Cahier des charges v1.2](docs/cahier-des-charges.md) : périmètre fonctionnel, sécurité, hébergement, planning (105 jours), recette.
 - [ADR 0001 — Stack technique](docs/adr/0001-stack-technique.md) : choix de la stack.
+- [ADR 0002 — Routage par langue et internationalisation](docs/adr/0002-routage-et-internationalisation.md) : URL par langue, choix de la langue, textes et slugs.
+- [ADR 0003 — Jetons du design system](docs/adr/0003-jetons-de-design.md) : couleurs, espacements et ambiances, en CSS.
 
 ## Périmètre
 
@@ -41,7 +43,7 @@ Identité visuelle : bleu foncé `#081F32`, doré `#C7A362`, ivoire `#F7F4EF`.
 
 ## Démarrage
 
-Seul le site web se lance pour l'instant. Prérequis : Node.js 20+.
+Seul le site web se lance pour l'instant. Prérequis : Node.js 22.22.2+ (ou 24.15+), voir `.nvmrc`.
 
 ```bash
 cd web
