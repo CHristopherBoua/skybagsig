@@ -15,12 +15,40 @@ npm run dev
 
 Ouvrir [http://localhost:3000](http://localhost:3000).
 
-| Commande        | Rôle                                   |
-| --------------- | -------------------------------------- |
-| `npm run dev`   | Serveur de développement (Turbopack)   |
-| `npm run build` | Build de production                    |
-| `npm run start` | Sert le build de production            |
-| `npm run lint`  | ESLint                                 |
+| Commande                | Rôle                                                              |
+| ----------------------- | ----------------------------------------------------------------- |
+| `npm run dev`           | Serveur de développement (Turbopack)                              |
+| `npm run build`         | Build de production                                               |
+| `npm run start`         | Sert le build de production                                       |
+| `npm run lint`          | ESLint                                                            |
+| `npm test`              | Tests unitaires et de composants (Vitest), une exécution          |
+| `npm run test:watch`    | Vitest en mode surveillance                                       |
+| `npm run test:coverage` | Tests unitaires avec rapport de couverture (v8) dans `coverage/`  |
+| `npm run test:e2e`      | Tests E2E et accessibilité (Playwright + axe-core)                |
+
+## Tests
+
+### Unitaires et composants
+
+Vitest, Testing Library (React 19) et jsdom. Les fichiers `*.test.ts(x)` se placent à côté du code (`src/`) ou dans `tests/unit/`. Configuration : `vitest.config.mts`, initialisation : `tests/setup.ts`.
+
+### E2E, captures et accessibilité
+
+Playwright lance lui-même le build de production (`npm run build && npm run start`) sur le port **3103** (`playwright.config.ts`, `webServer`) ; un serveur déjà présent sur ce port est réutilisé hors CI. Trois projets : `mobile-375`, `tablet-768`, `desktop-1440`. Les tests sont dans `tests/e2e/`.
+
+Première installation, une seule fois, pour télécharger le navigateur (sous Linux, ajouter `--with-deps`) :
+
+```bash
+npx playwright install chromium
+```
+
+`tests/e2e/accueil.spec.ts` vérifie, à chaque largeur : le titre de la page, l'absence de violation axe-core (WCAG 2 A et AA) et une capture pleine page de l'accueil. Les captures de référence sont versionnées dans `tests/e2e/__screenshots__/` ; elles servent de contrôle de non-régression visuelle. Pour les régénérer après un changement d'affichage voulu :
+
+```bash
+npx playwright test --update-snapshots
+```
+
+Les rapports (`playwright-report/`, `test-results/`, `coverage/`) ne sont pas versionnés. Les captures dépendent du rendu du navigateur : les régénérer sur la même plateforme que celle qui les compare (la CI devra en tenir compte).
 
 ## Métadonnées et partage
 
@@ -108,4 +136,4 @@ Mise en page « split » : texte sur fond bleu nuit à gauche, photo de la slide
 
 - La langue anglaise est affichée comme « Bientôt disponible » : aucune traduction n'existe.
 - `npm run lint` remonte des erreurs préexistantes dans `src/app/page.tsx` (apostrophes non échappées dans le JSX, `setState` dans un `useEffect` d'hydratation).
-- Pas de tests automatisés.
+- Les captures de référence ne sont validées que sur la plateforme où elles ont été générées (Windows, Chromium) ; voir la section Tests.
