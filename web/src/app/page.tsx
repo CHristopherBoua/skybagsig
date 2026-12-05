@@ -93,10 +93,6 @@ function saveState(state: typeof defaultState) {
 }
 
 // helpers
-function brandCompact(compact = false) {
-  return <Brand compact={compact} />;
-}
-
 function timeline(currentTracking: number) {
   return (
     <div className="timeline">
@@ -134,9 +130,8 @@ function route(state: typeof defaultState) {
 }
 
 function airportForm(state: typeof defaultState, onChange: (changes: Partial<typeof defaultState>) => void, context: string) {
-  const rowClass = context === "home" ? "form-row" : "cols2";
   return (
-    <div className={rowClass}>
+    <div className="cols2">
       <div className="field">
         <label htmlFor={`${context}-origin`}>Départ</label>
         <Select inputId={`${context}-origin`} options={ORIGINS} value={state.origin} onChange={(origin) => onChange({ origin })} />
@@ -305,7 +300,7 @@ function footer(onNavigate: (tab: string) => void) {
       <div className="wrap footer-grid">
         <div className="footer-col footer-brand">
           <h4>À propos</h4>
-          {brandCompact()}
+          <Brand />
           <p>Des services premium de bagages aériens : des kilos en plus, la revente et le suivi de vos bagages, dans une seule expérience.</p>
         </div>
         <nav className="footer-col" aria-label="Navigation">

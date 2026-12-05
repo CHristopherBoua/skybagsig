@@ -28,4 +28,12 @@ npm run dev
 
 Ouvrir http://localhost:3000. Les trois modes étaient pilotés par `state.mode` (`site`, `app`, `agent`) ; la barre `PreviewBar` n'était pas affichée, le mode se changeait via l'état stocké dans `sessionStorage` (clé `sky-baggage-signature-demo-2`).
 
+Pour afficher le mode application ou agent, taper dans la console du navigateur, puis recharger la page :
+
+```js
+sessionStorage.setItem("sky-baggage-signature-demo-2", JSON.stringify({ mode: "app" })) // ou "agent"
+```
+
+`readStoredState` fusionne cette valeur avec l'état par défaut. Pour revenir au site : remplacer `"app"` par `"site"`, ou fermer l'onglet.
+
 Pour revenir au code actuel : `git checkout main`.
