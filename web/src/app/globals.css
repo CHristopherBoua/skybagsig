@@ -39,51 +39,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Hide utility */
-.hide {
-  display: none !important;
-}
-
-/* Preview bar */
-.previewbar {
-  background: var(--dark-blue);
-  color: #fff;
-  padding: 14px 24px;
-  font-family: Arial, Helvetica, sans-serif;
-}
-.previewlogo {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #fff;
-  margin-bottom: 10px;
-}
-.switch {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.switch button {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  padding: 7px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  font-family: inherit;
-}
-.switch button.on {
-  background: var(--gold);
-  color: var(--dark-blue);
-  border-color: var(--gold);
-}
-.demo-label {
-  font-size: 12px;
-  opacity: 0.75;
-  margin-top: 4px;
-}
-
 /* Brand */
 .brand {
   display: inline-flex;
@@ -102,7 +57,7 @@ body {
 }
 
 /* ============================================================
-   SITE — dark luxury theme (scoped to #siteRoot; app/agent untouched)
+   SITE — dark luxury theme (scoped to #siteRoot)
    ============================================================ */
 #siteRoot {
   --ink: #060f1a;
@@ -1259,115 +1214,7 @@ body {
   color: #6d7d8e;
 }
 
-/* App studio */
-.app-studio {
-  display: flex;
-  gap: 0;
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-  background: #f7f9fb;
-}
-.studio-left {
-  flex: 1;
-  padding: 40px;
-  overflow-y: auto;
-  background: #fff;
-  border-right: 1px solid var(--border);
-}
-.studio-left .kicker {
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--slate);
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-.studio-left h1 {
-  font-size: 34px;
-  line-height: 1.2;
-  margin: 0 0 16px;
-  color: var(--dark-blue);
-}
-.studio-left h1 span {
-  color: var(--gold);
-}
-.studio-left p {
-  font-size: 15px;
-  color: #4b5d6e;
-  line-height: 1.6;
-  margin: 0 0 22px;
-  max-width: 520px;
-}
-.studiofeature {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-bottom: 12px;
-  font-size: 14px;
-  color: #4b5d6e;
-}
-.sicon {
-  font-size: 20px;
-  color: var(--gold);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-/* Phone */
-.phone {
-  width: 410px;
-  height: 100vh;
-  max-height: 100vh;
-  background: #1a1a1a;
-  border-radius: 30px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-}
-.mobile-top {
-  background: var(--dark-blue);
-  padding: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.mobile-scroll {
-  flex: 1;
-  overflow-y: auto;
-  background: #f7f9fb;
-  padding-bottom: 20px;
-}
-.mobile-bottom {
-  background: #fff;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-around;
-  padding: 8px 0;
-}
-.mobile-bottom button {
-  background: transparent;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
-  font-family: inherit;
-  color: #8a97a3;
-  padding: 6px 4px;
-}
-.mobile-bottom button.on {
-  color: var(--dark-blue);
-}
-.mobile-bottom button.on span {
-  color: var(--gold);
-}
-
-/* App view content */
+/* Eyebrow (small uppercase label) */
 .eyebrow {
   text-transform: uppercase;
   font-size: 11px;
@@ -1375,171 +1222,6 @@ body {
   color: var(--slate);
   font-weight: 700;
   margin-bottom: 6px;
-}
-.welcomepanel {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 20px;
-}
-.welcomepanel h2 {
-  font-size: 24px;
-  margin: 10px 0 12px;
-  color: var(--dark-blue);
-}
-.welcomepanel p {
-  font-size: 14px;
-  color: #4b5d6e;
-  margin: 0 0 18px;
-}
-.trip-minicard {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
-}
-.route-minicard {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.route-minicard .route-line {
-  color: inherit;
-}
-.route-minicard .route-mini-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #6d7d8e;
-}
-.route-minicard .route-mini-meta strong,
-.route-minicard .route-mini-meta b {
-  color: var(--dark-blue);
-}
-.actiongrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.actiontile {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-size: 12px;
-  color: #4b5d6e;
-  font-family: inherit;
-}
-.actiontile strong {
-  font-weight: 700;
-  color: var(--dark-blue);
-  font-size: 13px;
-}
-.app-buy-options {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-.optionrow {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-.card h3 {
-  font-size: 16px;
-  margin: 0 0 10px;
-  color: var(--dark-blue);
-}
-.card p {
-  font-size: 13px;
-  color: #4b5d6e;
-  margin: 0;
-  line-height: 1.55;
-}
-.cardicon {
-  font-size: 24px;
-  color: var(--gold);
-  margin-bottom: 12px;
-  display: inline-block;
-}
-
-/* Agent */
-.agentnav {
-  background: var(--dark-blue);
-  padding: 16px 24px;
-}
-.agentgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px 60px;
-}
-.agentpane {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.agentpane .eyebrow {
-  margin-bottom: 6px;
-}
-.agentpane h2 {
-  font-size: 22px;
-  margin: 0 0 10px;
-  color: var(--dark-blue);
-}
-.scanbox {
-  background: #f7f9fb;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.scanbox img {
-  width: 110px;
-  height: 110px;
-  background: #fff;
-  border: 1px solid var(--border);
-}
-.agentsidemeta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: #4b5d6e;
-  border-bottom: 1px solid #f0f3f5;
-  padding: 8px 0;
-}
-.agentsidemeta b {
-  color: var(--dark-blue);
-  font-weight: 700;
 }
 .booking-layout {
   max-width: 1200px;
@@ -3277,7 +2959,7 @@ a {
 
 /* ============================================================
    Custom fields: react-select (.sbs-select) + date picker (.sbs-date)
-   Light by default (app / agent), dark gold inside #siteRoot.
+   Light by default, dark gold inside #siteRoot.
    ============================================================ */
 .sbs-select,
 .sbs-date {
