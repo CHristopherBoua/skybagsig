@@ -84,17 +84,13 @@ Les rapports (`playwright-report/`, `test-results/`, `coverage/`) ne sont pas ve
 - [react-select](https://react-select.com) et [react-day-picker](https://daypicker.dev) pour les listes déroulantes et le calendrier
 - Polices via `next/font` : Cormorant Garamond (titres) et Manrope (texte)
 
-## Les trois modes
+## Le site
 
-L'application tient sur une seule page (`src/app/page.tsx`) et bascule entre trois vues selon `state.mode` :
-
-| Mode    | Contenu                                                                                |
-| ------- | -------------------------------------------------------------------------------------- |
-| `site`  | Site vitrine : accueil, bagages en plus, revente, suivi, partenaires, à propos, aide   |
-| `app`   | Aperçu de l'application mobile voyageur                                                |
-| `agent` | Espace agent (scan et mise à jour du suivi)                                            |
+L'application tient sur une seule page (`src/app/page.tsx`) : le site vitrine, dont la vue active dépend de `state.siteTab` (accueil, bagages en plus, revente, suivi, partenaires, à propos, aide, contact, comment ça marche).
 
 L'état (onglet actif, recherche, sélection, étape de suivi) est conservé dans `sessionStorage` sous la clé `sky-baggage-signature-demo-2`.
+
+Les anciens aperçus de l'application mobile et de l'espace agent ne font plus partie du site. Ils sont archivés dans [`../archive/maquette-preview-02/`](../archive/maquette-preview-02/README.md), et la maquette complète reste consultable via l'étiquette Git `maquette-preview-02`.
 
 ## Structure
 
@@ -109,7 +105,7 @@ public/
 src/
   app/
     layout.tsx         Polices, métadonnées
-    page.tsx           Vues site / app / agent et état de la démo
+    page.tsx           Vues du site et état de la démo
     globals.css        Styles (le thème du site est limité à #siteRoot)
   components/
     Brand.tsx          Logo
@@ -121,10 +117,9 @@ src/
     AppPromo.tsx       Section « Application mobile » : 4 atouts numérotés, badges stores, téléphone avec l'écran d'accueil de l'app
     StoreBadges.tsx    Badges Google Play / App Store (section app + footer), sans lien pour l'instant
     Newsletter.tsx     Formulaire newsletter du footer : validation e-mail côté client, aucun envoi (pas de backend)
-    Select.tsx         Liste déroulante (react-select), thème clair (app/agent) ou sombre doré (site), groupes d'options
+    Select.tsx         Liste déroulante (react-select), thème clair ou sombre doré (site), groupes d'options
     DatePicker.tsx     Sélecteur de date (react-day-picker, français, jours passés désactivés), valeur au format yyyy-MM-dd
     Reveal.tsx         Reveal (apparition au scroll) et CountUp (compteur animé)
-    PreviewBar.tsx     Sélecteur de mode (actuellement non affiché)
     QRCode.tsx         QR code de démonstration
 ```
 
@@ -132,7 +127,7 @@ src/
 
 Direction : luxe sombre, bleu nuit et or.
 
-- **Couleurs** : variables CSS déclarées sur `#siteRoot` (`--ink`, `--navy`, `--text`, `--text-dim`, `--gold-light`…). Le thème est limité à `#siteRoot` pour ne pas modifier les modes `app` et `agent`, qui partagent certaines classes (`.btn`, `.field`, `.tag`…).
+- **Couleurs** : variables CSS déclarées sur `#siteRoot` (`--ink`, `--navy`, `--text`, `--text-dim`, `--gold-light`…). Le thème est limité à `#siteRoot`.
 - **Animations** :
   - transition entre les pages (`AnimatePresence`) ;
   - apparition des sections au scroll ;

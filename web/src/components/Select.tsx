@@ -24,7 +24,7 @@ function flatten(options: SelectOption[] | SelectGroup[]): SelectOption[] {
   return isGrouped(options) ? options.flatMap((g) => g.options) : options;
 }
 
-/** Themed react-select: dark inside #siteRoot, light in the app and agent views (see .sbs-select in globals.css). */
+/** Themed react-select: dark inside #siteRoot; the light defaults are kept for reuse outside it (see .sbs-select in globals.css). */
 export default function Select({ inputId, options, value, defaultValue, onChange, isDisabled, placeholder = "Sélectionner…" }: SelectProps) {
   const all = flatten(options);
   const find = (v?: string) => (v === undefined ? undefined : (all.find((o) => o.value === v) ?? null));
