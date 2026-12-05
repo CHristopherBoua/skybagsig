@@ -1,0 +1,146 @@
+name: CI web
+
+# Un job par contrôle, pour voir d'un coup tout ce qui échoue. Aucun secret requis.
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - ".nvmrc"
+      - ".github/workflows/web.yml"
+      - ".github/actions/setup-web/**"
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".nvmrc"
+      - ".github/workflows/web.yml"
+      - ".github/actions/setup-web/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: web
+
+jobs:
+  audit:
+    name: Audit npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-web
+      - name: Vulnérabilités (hautes et critiques)
+        run: npm audit --audit-level=high
+      - name: Signatures et provenance des paquets
+        run: npm audit signatures
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-web
+      - run: npm run lint
+      # Étapes prévues (issue #13) : actives dès que les scripts existent, sans effet avant.
+      - name: Contrôle des traductions
+        run: npm run --if-present i18n:check
+      - name: Contrôle des couleurs
+        run: npm run --if-present check:colors
+
+  typecheck:
+    name: Types
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-web
+      - run: npx tsc --noEmit
+
+  unit:
+    name: Tests unitaires et couverture
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-web
+      # Les seuils de couverture sont dans vitest.config.mts : un seuil non atteint fait échouer l'étape.
+      - run: npm run test:coverage
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-web
+      - run: npm run build
+
+  # Windows : les captures de référence versionnées n'existent que pour win32 (voir web/README.md).
+  e2e:
+    name: E2E et accessibilité (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-web
+      - name: Navigateur Playwright
+        shell: bash
+        run: npx playwright install chromium
+      # playwright.config.ts lance lui-même build et start ; CI=true (défini par GitHub) interdit
+      # E2E_REUSE_SERVER et test.only. Pas de --update-snapshots : une capture qui diffère fait échouer.
+      - name: Tests E2E
+        shell: bash
+        run: npm run test:e2e
+      - name: Rapport Playwright
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            web/playwright-report/
+            web/test-results/
+          retention-days: 7
+
+  secrets:
+    name: Scan de secrets (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Binaire officiel, version et empreinte SHA-256 fixées (pas de licence ni de secret requis).
+      - name: Installer gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks
+          rm gitleaks.tgz
+      - name: Scanner l'historique
+        run: ./gitleaks git --redact --verbose .

@@ -55,7 +55,7 @@ npx playwright test --update-snapshots
 
 Les rapports (`playwright-report/`, `test-results/`, `coverage/`) ne sont pas versionnés.
 
-**Captures par plateforme.** Le nom d'une capture contient la plateforme (`accueil-desktop-1440-win32.png`, `-linux.png`, `-darwin.png`). Chaque plateforme a ses références, car le rendu des polices diffère : la CI Linux (#13) génère les siennes (`--update-snapshots` sur Linux, ou dans le conteneur Playwright) sans écraser celles de Windows. Une plateforme sans références fait échouer le test de capture tant qu'elles n'ont pas été créées.
+**Captures par plateforme.** Le nom d'une capture contient la plateforme (`accueil-desktop-1440-win32.png`, `-linux.png`, `-darwin.png`). Chaque plateforme a ses références, car le rendu des polices diffère. Seules les références Windows existent ; une plateforme sans références fait échouer le test de capture. C'est pourquoi la CI lance les E2E sur `windows-latest` (voir la section Intégration continue).
 
 **Ce que les captures couvrent.** Elles sont prises avec `reducedMotion: "reduce"` (rendu « animations réduites »), animations CSS figées et apparitions Motion forcées à leur état final. Conséquences : le carrousel de la bannière reste sur la première diapositive et le bandeau de destinations est figé ; la photo de « L'expérience Signature » apparaît comme un bloc vide. Le carrousel, cette photo et le rendu animé ne sont donc **pas couverts** par la non-régression visuelle.
 
@@ -69,7 +69,30 @@ Les rapports (`playwright-report/`, `test-results/`, `coverage/`) ne sont pas ve
 
 - **Seuils par fichier, sur les fichiers testés** : un composant qui a un test garde au moins son niveau de couverture actuel (cliquet) ; la valeur ne doit que monter.
 - **Plancher global bas** (cliquet sur l'état actuel) : empêche que la couverture globale recule.
-- **Tout fichier nouveau ou modifié** doit être ajouté à `coverage.thresholds` avec au moins 70 %, et les valeurs des fichiers existants relevées dès qu'elles progressent. Le contrôle automatique du diff reste à faire dans la CI (#13).
+- **Tout fichier nouveau ou modifié** doit être ajouté à `coverage.thresholds` avec au moins 70 %, et les valeurs des fichiers existants relevées dès qu'elles progressent. La CI applique ces seuils (`npm run test:coverage`) mais ne contrôle pas automatiquement le diff : l'ajout des fichiers modifiés à `coverage.thresholds` reste vérifié en revue.
+
+## Intégration continue
+
+Le workflow `.github/workflows/web.yml` s'exécute sur chaque PR et sur chaque push vers `main` qui touche `web/`, `.nvmrc` ou le workflow lui-même. Un job par contrôle, tous indépendants, sans secret, avec `permissions: contents: read`. Node vient de `.nvmrc` (22.22.2), l'installation se fait par `npm ci --ignore-scripts` (aucun paquet du verrou n'a de script d'installation hors `fsevents`, optionnel sur macOS), les actions sont épinglées par SHA de commit.
+
+| Job                       | Commande                                                          |
+| ------------------------- | ----------------------------------------------------------------- |
+| Audit npm                 | `npm audit --audit-level=high` puis `npm audit signatures`        |
+| Lint                      | `npm run lint`, puis `i18n:check` et `check:colors` s'ils existent |
+| Types                     | `npx tsc --noEmit`                                                |
+| Tests unitaires           | `npm run test:coverage` (seuils de `vitest.config.mts`)           |
+| Build                     | `npm run build`                                                   |
+| E2E et accessibilité      | `npm run test:e2e` sur `windows-latest` (Playwright, axe-core)    |
+| Scan de secrets           | gitleaks (binaire épinglé et vérifié par SHA-256), tout l'historique |
+
+Choix et pièges :
+
+- **E2E sur Windows.** Les captures de référence n'existent que pour `win32`. Plutôt que de les régénérer en CI (`--update-snapshots` ferait passer n'importe quel rendu) ou de produire des références Linux non relues, la CI lance les E2E sur le runner Windows, qui compare aux références déjà versionnées et validées. Inconvénient : minutes Windows facturées plus cher sur un dépôt privé. Si le rendu du runner diffère de celui des postes de développement, le test de capture échoue : il faut alors régénérer les références, relues, sur ce rendu. Une migration vers Linux demandera de générer et de relire des références `-linux.png` dans une PR dédiée (par exemple dans l'image officielle Playwright).
+- **`E2E_REUSE_SERVER` ignoré en CI.** `playwright.config.ts` n'honore `reuseExistingServer` que si `CI` est absent ; GitHub définit `CI=true`. `forbidOnly` est aussi actif.
+- **Lint.** La CI exige un lint propre et n'a aucune dérogation. Le job Lint échoue tant que les problèmes de `src/app/page.tsx` ne sont pas corrigés (issue #12) : fusionner #12 avant cette PR, ou accepter un job rouge jusque-là.
+- **Filtre de chemins.** Une PR qui ne touche pas `web/` ne lance pas le workflow. Si les jobs deviennent des vérifications requises (protection de branche), une PR sans changement dans `web/` restera « en attente » : prévoir alors un job de synthèse sans filtre de chemins.
+- **Protection de branche recommandée sur `main`** (réglage à faire par le propriétaire du dépôt) : PR obligatoire, vérifications requises (Audit npm, Lint, Types, Tests unitaires et couverture, Build, E2E et accessibilité, Scan de secrets), branche à jour avant fusion, interdiction du push direct.
+- **Dependabot** (`.github/dependabot.yml`) : `npm` dans `web/` et `github-actions`, chaque semaine, avec un délai de 7 jours après publication d'une version.
 
 ## Métadonnées et partage
 
@@ -151,5 +174,5 @@ Mise en page « split » : texte sur fond bleu nuit à gauche, photo de la slide
 ## Limites connues
 
 - La langue anglaise est affichée comme « Bientôt disponible » : aucune traduction n'existe.
-- `npm run lint` remonte des erreurs préexistantes dans `src/app/page.tsx` (apostrophes non échappées dans le JSX, `setState` dans un `useEffect` d'hydratation).
-- Seules les captures de référence Windows (`-win32`) existent ; Linux et macOS devront générer les leurs (voir la section Tests).
+- `npm run lint` remonte des erreurs préexistantes dans `src/app/page.tsx` (apostrophes non échappées dans le JSX, `setState` dans un `useEffect` d'hydratation), corrigées par l'issue #12 ; la CI reste rouge sur le lint tant qu'elle n'est pas fusionnée.
+- Seules les captures de référence Windows (`-win32`) existent ; Linux et macOS devront générer les leurs, et la CI exécute les E2E sur Windows pour cette raison.

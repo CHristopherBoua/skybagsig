@@ -1,0 +1,17 @@
+name: Préparer web/
+description: Installe Node (version de .nvmrc) et les dépendances de web/ sans exécuter les scripts d'installation.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+        cache-dependency-path: web/package-lock.json
+    # --ignore-scripts : aucun paquet du verrou n'a de script d'installation, hors fsevents (macOS,
+    # optionnel). Une dépendance compromise ne peut donc pas exécuter de code à l'installation.
+    - name: npm ci
+      shell: bash
+      working-directory: web
+      run: npm ci --ignore-scripts
