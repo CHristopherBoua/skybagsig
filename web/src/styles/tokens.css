@@ -1,0 +1,338 @@
+/*
+ * Jetons de design « Signature » — Sky Baggage Signature.
+ *
+ * Source unique des couleurs, typographies, espacements, rayons, ombres et
+ * animations du site. Documentation, règles d'usage et contrastes mesurés :
+ * docs/design/jetons.md. Décision : ADR 0003.
+ *
+ * Deux niveaux :
+ *   1. primitives (bloc @theme) : valeurs brutes, génèrent aussi les
+ *      utilitaires Tailwind (bg-navy-900, rounded-lg, ease-signature…) ;
+ *   2. sémantiques (--surface, --text, --accent…) : redéfinies par ambiance
+ *      sous [data-ambiance="nuit"] et [data-ambiance="ivoire"]. Les composants
+ *      n'utilisent que ces jetons, jamais une primitive de couleur directe.
+ *
+ * Ce fichier est le seul endroit où une couleur littérale est autorisée.
+ * Il n'est pas encore importé par globals.css (tâche 11, #18).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. PRIMITIVES                                                       */
+/* ------------------------------------------------------------------ */
+
+/* `static` : toutes les variables sont émises, même sans utilitaire
+   Tailwind correspondant, car les jetons sémantiques les lisent via var(). */
+@theme static {
+  /* Les échelles de tailles et de rayons de Tailwind sont remises à zéro :
+     seuls les échelons ci-dessous existent (pas de text-5xl ni de rounded-2xl
+     qui casseraient l'ordre de l'échelle). */
+  --text-*: initial;
+  --radius-*: initial;
+
+  /* Couleurs de marque (cahier des charges, section B) :
+     navy-900 = #081F32, gold-500 = #C7A362, ivory-50 = #F7F4EF.
+     Les autres échelons sont dérivés pour les surfaces, lignes et états ;
+     ils seront recalés sur le dossier d'identité visuelle du client. */
+  --color-navy-950: #051521;
+  --color-navy-900: #081f32;
+  --color-navy-800: #0e2a42;
+  --color-navy-700: #16384f;
+
+  --color-gold-200: #ebddbd;
+  --color-gold-300: #e1cfa3;
+  --color-gold-500: #c7a362;
+  /* Doré foncé : seul doré autorisé pour du texte ou une icône sur ivoire. */
+  --color-gold-700: #7f6228;
+
+  --color-ivory-25: #fcfaf7;
+  --color-ivory-50: #f7f4ef;
+  --color-ivory-100: #efe9df;
+  --color-ivory-200: #e3dacb;
+
+  /* Gris bleutés neutres, pour textes secondaires et bordures de champs.
+     Nommés « steel » pour ne pas se mêler à la palette `slate` de Tailwind
+     (slate-50 à 950), qui reste celle de Tailwind. */
+  --color-steel-300: #a9b6c2;
+  --color-steel-400: #8a9aa9;
+  --color-steel-500: #6b7c8d;
+  --color-steel-600: #5a6a79;
+  --color-steel-700: #4a5b6b;
+
+  /* Couleurs fonctionnelles (erreur, succès, alerte). Proposition à valider :
+     le dossier d'identité n'en définit pas. */
+  --color-danger-300: #f2a38f;
+  --color-danger-700: #a12b1f;
+  --color-success-300: #7fcfa6;
+  --color-success-700: #1f6b4a;
+  --color-warning-300: #e9c98a;
+  --color-warning-700: #8a5a00;
+
+  /* Typographie. Cormorant Garamond (titres) et Manrope (texte) sont des
+     polices provisoires, en attendant le dossier d'identité du client.
+     --font-display et --font-body sont posées par next/font (layout.tsx) ;
+     les familles Tailwind s'appuient dessus avec une pile de secours. */
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-body), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Échelle des tailles, avec interlignage associé. 16 px minimum pour le
+     corps de texte ; 12 px est le plancher absolu (surtitre, mentions). */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-3xl--line-height: 1.15;
+  --text-4xl: clamp(2.25rem, 4.4vw, 3.5rem);
+  --text-4xl--line-height: 1.05;
+
+  /* Surtitre (eyebrow) : capitales, graisse 700, approche large. */
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-title: 0.01em;
+  --tracking-eyebrow: 0.16em;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+
+  /* Espacements : base de 4 px (--spacing multiplie p-1, gap-4, etc.).
+     Les espacements nommés servent aux rythmes de page. */
+  --spacing: 0.25rem;
+  --space-section: clamp(4rem, 8vw, 7rem);
+  --space-gutter: clamp(1rem, 4vw, 1.5rem);
+  --container-page: 73.75rem;
+  /* Largeur de texte courant : `max-w-reading`. Le nom `prose` est évité car
+     `max-w-prose` est un utilitaire statique de Tailwind (65ch). */
+  --container-reading: 42.5rem;
+
+  /* Rayons. */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+  --radius-pill: 62.4375rem;
+
+  /* Ombres brutes (utilitaires shadow-night-*, shadow-ivory-*). Les ombres de la maquette sont des noirs profonds adaptés au
+     fond nuit ; celles de l'ambiance ivoire sont plus légères et bleutées. */
+  --shadow-night-sm: 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-night-md: 0 24px 50px rgb(0 0 0 / 0.35);
+  --shadow-night-lg: 0 40px 80px rgb(0 0 0 / 0.45);
+  --shadow-ivory-sm: 0 1px 2px rgb(8 31 50 / 0.08), 0 4px 12px rgb(8 31 50 / 0.06);
+  --shadow-ivory-md: 0 2px 4px rgb(8 31 50 / 0.06), 0 12px 32px rgb(8 31 50 / 0.1);
+  --shadow-ivory-lg: 0 4px 8px rgb(8 31 50 / 0.06), 0 28px 60px rgb(8 31 50 / 0.16);
+  --shadow-gold-glow: 0 8px 24px rgb(199 163 98 / 0.28);
+  --shadow-gold-glow-hover: 0 14px 34px rgb(199 163 98 / 0.4);
+
+  /* Animations : durées (valeurs de la maquette : 0,3 s, 0,5 s, 0,8 s,
+     1,6 s pour le compteur) et courbes. */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-reveal: 800ms;
+  --duration-count: 1600ms;
+
+  /* Distance de décalage des apparitions au défilement. */
+  --motion-distance: 24px;
+
+  --ease-signature: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. JETONS SÉMANTIQUES PAR AMBIANCE                                  */
+/* ------------------------------------------------------------------ */
+
+/* Ambiance nuit : pages vitrines (accueil, présentation, offres).
+   Elle sert aussi de valeur par défaut, pour qu'une zone hors d'un groupe
+   de routes (page globale d'erreur) reste lisible. */
+:root,
+[data-ambiance="nuit"] {
+  color-scheme: dark;
+
+  --surface: var(--color-navy-900);
+  --surface-raised: var(--color-navy-800);
+  --surface-sunken: var(--color-navy-950);
+  /* Fond d'une carte survolée. Texte, texte secondaire et texte doré y sont
+     mesurés ; un champ n'y est pas autorisé (bordure et texte indicatif
+     sous le seuil sur ce fond). */
+  --surface-hover: var(--color-navy-700);
+  --surface-overlay: rgb(5 21 33 / 0.8);
+
+  --text: var(--color-ivory-50);
+  --text-muted: var(--color-steel-300);
+  --text-on-accent: var(--color-navy-900);
+  --text-placeholder: var(--color-steel-400);
+
+  /* Aplats et décor : le doré de marque. */
+  --accent: var(--color-gold-500);
+  --accent-hover: var(--color-gold-300);
+  /* Indicateur d'état d'un composant (case cochée, onglet actif, barre de
+     progression, jour sélectionné) : 3:1 minimum contre la surface. */
+  --accent-strong: var(--color-gold-500);
+  --text-on-accent-strong: var(--color-navy-900);
+  /* Texte, icône ou lien doré posé sur la surface : même doré sur nuit. */
+  --accent-on-surface: var(--color-gold-500);
+  --link: var(--color-gold-500);
+  --link-hover: var(--color-gold-300);
+
+  /* Bouton signature en nuit : aplat doré, libellé bleu nuit, avion et filet
+     bleu nuit. */
+  --signature-bg: var(--color-gold-500);
+  --signature-bg-hover: var(--color-gold-300);
+  --signature-text: var(--color-navy-900);
+  --signature-icon: var(--color-navy-900);
+  /* Halo doré du bouton, au repos et au survol. */
+  --signature-shadow: var(--shadow-gold-glow);
+  --signature-shadow-hover: var(--shadow-gold-glow-hover);
+
+  /* Lignes décoratives (séparateurs, cadres de cartes). */
+  --line: rgb(199 163 98 / 0.25);
+  --line-soft: rgb(247 244 239 / 0.1);
+  /* Bordure d'un composant d'interface (champ, case) : 3:1 minimum. */
+  --line-strong: var(--color-steel-500);
+
+  --focus: var(--color-gold-500);
+
+  --danger: var(--color-danger-300);
+  --success: var(--color-success-300);
+  --warning: var(--color-warning-300);
+
+  --elevation-sm: var(--shadow-night-sm);
+  --elevation-md: var(--shadow-night-md);
+  --elevation-lg: var(--shadow-night-lg);
+}
+
+/* Ambiance ivoire : lecture et formulaires (réservation, suivi, aide, légal). */
+[data-ambiance="ivoire"] {
+  color-scheme: light;
+
+  --surface: var(--color-ivory-50);
+  --surface-raised: var(--color-ivory-25);
+  --surface-sunken: var(--color-ivory-100);
+  --surface-hover: var(--color-ivory-100);
+  --surface-overlay: rgb(8 31 50 / 0.5);
+
+  --text: var(--color-navy-900);
+  --text-muted: var(--color-steel-700);
+  --text-on-accent: var(--color-navy-900);
+  --text-placeholder: var(--color-steel-600);
+
+  /* L'aplat doré de marque (2,16:1 contre l'ivoire) ne sert qu'au décor en
+     ivoire : formes, filets non porteurs de sens. Il ne porte ni un état
+     (voir --accent-strong), ni la limite d'un composant, ni un texte. */
+  --accent: var(--color-gold-500);
+  /* Non interactif en ivoire : pas de survol doré (un aplat doré cliquable
+     ne tiendrait pas 3:1). Valeur identique à --accent, par définition. */
+  --accent-hover: var(--accent);
+  /* Indicateur d'état en ivoire : bleu nuit (15,28:1 contre la surface). */
+  --accent-strong: var(--color-navy-900);
+  --text-on-accent-strong: var(--color-ivory-50);
+  /* Doré foncé obligatoire pour tout texte ou icône doré sur ivoire. */
+  --accent-on-surface: var(--color-gold-700);
+  --link: var(--color-gold-700);
+  --link-hover: var(--color-navy-900);
+
+  /* Bouton signature en ivoire : aplat bleu nuit, libellé ivoire, avion et
+     filet dorés (7,06:1 sur le bleu nuit). Le doré ne porte plus la limite
+     du bouton. */
+  --signature-bg: var(--color-navy-900);
+  --signature-bg-hover: var(--color-navy-800);
+  --signature-text: var(--color-ivory-50);
+  --signature-icon: var(--color-gold-500);
+  /* Pas de halo doré autour d'un aplat bleu nuit : ombre légère de l'ambiance. */
+  --signature-shadow: var(--shadow-ivory-sm);
+  --signature-shadow-hover: var(--shadow-ivory-md);
+
+  --line: rgb(8 31 50 / 0.14);
+  --line-soft: rgb(8 31 50 / 0.08);
+  --line-strong: var(--color-steel-500);
+
+  --focus: var(--color-navy-900);
+
+  --danger: var(--color-danger-700);
+  --success: var(--color-success-700);
+  --warning: var(--color-warning-700);
+
+  --elevation-sm: var(--shadow-ivory-sm);
+  --elevation-md: var(--shadow-ivory-md);
+  --elevation-lg: var(--shadow-ivory-lg);
+}
+
+/* Les durées et le décalage ne forment pas d'utilitaires nommés (Tailwind 4 n'a
+   pas d'espace de noms --duration-*) : écrire duration-(--duration-base),
+   delay-(--duration-fast), translate-y-(--motion-distance). Une valeur comme
+   duration-300 n'est pas réduite par prefers-reduced-motion.
+
+   Les jetons sémantiques deviennent des utilitaires Tailwind (bg-surface,
+   text-muted, border-line…). `inline` garde la référence var(--surface), qui
+   se résout dans l'ambiance du composant et non à la racine. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-content: var(--text);
+  --color-content-muted: var(--text-muted);
+  --color-on-accent: var(--text-on-accent);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-on-surface);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent-strong: var(--text-on-accent-strong);
+  --color-signature: var(--signature-bg);
+  --color-signature-hover: var(--signature-bg-hover);
+  --color-on-signature: var(--signature-text);
+  --color-signature-icon: var(--signature-icon);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-placeholder: var(--text-placeholder);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --shadow-signature: var(--signature-shadow);
+  --shadow-signature-hover: var(--signature-shadow-hover);
+  --shadow-raised-sm: var(--elevation-sm);
+  --shadow-raised-md: var(--elevation-md);
+  --shadow-raised-lg: var(--elevation-lg);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. MOUVEMENT RÉDUIT                                                 */
+/* ------------------------------------------------------------------ */
+
+/* prefers-reduced-motion: reduce. Les transitions de position, d'échelle et
+   de décor passent à 0 ms et le décalage disparaît. Les apparitions au
+   défilement gardent un simple fondu de 150 ms, sans déplacement. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-reveal: 150ms;
+    --duration-count: 0ms;
+    --motion-distance: 0px;
+  }
+}
