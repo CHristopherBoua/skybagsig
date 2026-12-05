@@ -30,7 +30,8 @@ Pour les URL :
 ## Décision
 
 - Option 1.
-- URL a, **provisoire** jusqu'à la réponse du client à la question Q3 (voir « Points ouverts »).
+- URL avec préfixe de langue (`/fr/...`), sans domaine par langue : décision définitive.
+- Slugs identiques dans toutes les langues, en anglais (option a), pour le lancement. Le passage aux slugs traduits (option b) dépend de la réponse du client à la question Q3 ; il ne change que les valeurs de `web/src/lib/routes.ts` et ne remet pas en cause cette ADR (voir « Points ouverts »).
 - Langues `fr`, `en`, `es`, `pt` ; `fr` par défaut.
 - Choix de la langue, dans l'ordre : préfixe de l'URL > cookie `NEXT_LOCALE` (écrit uniquement par le sélecteur ; `Path=/`, `SameSite=Lax`, `Secure` en production, durée de 12 mois) > `Accept-Language` > `fr`.
 - Le proxy ne fait que rediriger les URL sans préfixe ; il ne fait aucune réécriture et ne lit aucune donnée personnelle.
@@ -50,4 +51,4 @@ Pour les URL :
 ## Points ouverts
 
 - **Slugs des URL :** le choix entre des slugs identiques dans toutes les langues (`/fr/book`, `/es/book`) et des slugs traduits (`/fr/reserver`, `/es/reservar`) attend la réponse du client à la question Q3 de l'issue #2. Ce choix ne bloque pas la mise en place du routage : les slugs sont centralisés dans `web/src/lib/routes.ts`.
-- **Routes des issues #3 à #6 :** ces issues utilisent encore des slugs français. Elles devront être alignées sur la décision finale avant leur développement.
+- **Routes des issues #3 à #6 :** les chemins cités dans ces issues sont des libellés fonctionnels, pas des URL. Les slugs réels sont ceux de `web/src/lib/routes.ts`. Le `tech-lead` aligne les tableaux et les critères d'acceptation de chaque issue sur la réponse à Q3, ou sur l'option a si Q3 reste sans réponse, au plus tard quand l'issue passe au statut « Prête ».

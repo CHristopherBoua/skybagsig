@@ -22,7 +22,7 @@ Option 1, sur deux niveaux :
 
 L'ambiance est posée par les layouts des groupes de routes `(nuit)` et `(ivoire)` sous `app/[locale]/`, jamais par `:root:has()` ni par un attribut global modifié par page, à cause des routes conservées par Activity (`web/node_modules/next/dist/docs/01-app/02-guides/preserving-ui-state.md`).
 
-Le doré `#C7A362` reste réservé aux fonds nuit, aux aplats et aux éléments décoratifs. Une variante foncée validée AA est obligatoire pour tout texte ou icône doré sur fond ivoire. Un contrôle automatique interdit les couleurs littérales hors de `tokens.css`.
+Le doré `#C7A362` reste réservé aux fonds nuit et aux éléments décoratifs. Sur fond ivoire, il n'est jamais la limite ni l'indicateur d'un composant interactif (2,16:1, sous le seuil de 3:1). Une variante foncée validée AA est obligatoire pour tout texte ou icône doré sur fond ivoire. Un contrôle automatique interdit les couleurs littérales hors de `tokens.css`.
 
 ## Conséquences
 
