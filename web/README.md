@@ -6,7 +6,7 @@ Maquette interactive d'un service premium de bagages aériens : achat de kilos s
 
 ## Démarrage
 
-Prérequis : Node.js 22.22.2 ou plus (22.x), ou 24.15 ou plus (`engines` de `package.json`, `.nvmrc` à la racine du dépôt) : Vitest 5, jsdom 31 et axe-core l'exigent. Avec `nvm use` ou `fnm use`, la bonne version est choisie automatiquement.
+Prérequis : Node.js 22.22.2 ou plus (22.x), ou 24.15 ou plus (`engines` de `package.json`, `.nvmrc` à la racine du dépôt) : Vitest 5, jsdom 31 et axe-core l'exigent. `nvm use` choisit automatiquement cette version, y compris depuis `web/`. Avec fnm, lancer `fnm use` depuis la racine du dépôt : il ne cherche pas le `.nvmrc` dans les dossiers parents.
 
 ```bash
 npm install
