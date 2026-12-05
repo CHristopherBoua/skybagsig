@@ -41,7 +41,6 @@
   --color-gold-200: #ebddbd;
   --color-gold-300: #e1cfa3;
   --color-gold-500: #c7a362;
-  --color-gold-600: #a5833f;
   /* Doré foncé : seul doré autorisé pour du texte ou une icône sur ivoire. */
   --color-gold-700: #7f6228;
 
@@ -199,6 +198,9 @@
   --signature-bg-hover: var(--color-gold-300);
   --signature-text: var(--color-navy-900);
   --signature-icon: var(--color-navy-900);
+  /* Halo doré du bouton, au repos et au survol. */
+  --signature-shadow: var(--shadow-gold-glow);
+  --signature-shadow-hover: var(--shadow-gold-glow-hover);
 
   /* Lignes décoratives (séparateurs, cadres de cartes). */
   --line: rgb(199 163 98 / 0.25);
@@ -236,7 +238,9 @@
      ivoire : formes, filets non porteurs de sens. Il ne porte ni un état
      (voir --accent-strong), ni la limite d'un composant, ni un texte. */
   --accent: var(--color-gold-500);
-  --accent-hover: var(--color-gold-600);
+  /* Non interactif en ivoire : pas de survol doré (un aplat doré cliquable
+     ne tiendrait pas 3:1). Valeur identique à --accent, par définition. */
+  --accent-hover: var(--accent);
   /* Indicateur d'état en ivoire : bleu nuit (15,28:1 contre la surface). */
   --accent-strong: var(--color-navy-900);
   --text-on-accent-strong: var(--color-ivory-50);
@@ -252,6 +256,9 @@
   --signature-bg-hover: var(--color-navy-800);
   --signature-text: var(--color-ivory-50);
   --signature-icon: var(--color-gold-500);
+  /* Pas de halo doré autour d'un aplat bleu nuit : ombre légère de l'ambiance. */
+  --signature-shadow: var(--shadow-ivory-sm);
+  --signature-shadow-hover: var(--shadow-ivory-md);
 
   --line: rgb(8 31 50 / 0.14);
   --line-soft: rgb(8 31 50 / 0.08);
@@ -304,6 +311,8 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --shadow-signature: var(--signature-shadow);
+  --shadow-signature-hover: var(--signature-shadow-hover);
   --shadow-raised-sm: var(--elevation-sm);
   --shadow-raised-md: var(--elevation-md);
   --shadow-raised-lg: var(--elevation-lg);

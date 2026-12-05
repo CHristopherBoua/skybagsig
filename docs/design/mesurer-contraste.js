@@ -86,11 +86,11 @@ sur('Texte courant', '--text', [...SURF, '--surface-hover'], T);
 sur('Texte secondaire', '--text-muted', [...SURF, '--surface-hover'], T);
 sur('Texte, surtitre ou icône dorés (--accent-on-surface)', '--accent-on-surface', [...SURF, '--surface-hover'], T);
 sur('Lien (--link)', '--link', [...SURF, '--surface-hover'], T);
-sur('Lien survolé (--link-hover)', '--link-hover', SURF, T);
+sur('Lien survolé (--link-hover)', '--link-hover', [...SURF, '--surface-hover'], T);
 sur('Texte indicatif de champ (--text-placeholder)', '--text-placeholder', SURF, T);
-sur('Message d\'erreur (--danger)', '--danger', SURF, T);
-sur('Message de succès (--success)', '--success', SURF, T);
-sur('Message d\'alerte (--warning)', '--warning', SURF, T);
+sur('Message d\'erreur (--danger)', '--danger', [...SURF, '--surface-hover'], T);
+sur('Message de succès (--success)', '--success', [...SURF, '--surface-hover'], T);
+sur('Message d\'alerte (--warning)', '--warning', [...SURF, '--surface-hover'], T);
 pairs.push(
   ['Libellé du bouton signature (--signature-text)', '--signature-text', '--signature-bg', T],
   ['Libellé du bouton signature survolé', '--signature-text', '--signature-bg-hover', T],
@@ -100,11 +100,11 @@ pairs.push(
   ['Texte sur aplat doré décoratif survolé', '--text-on-accent', '--accent-hover', T],
   ['Libellé sur indicateur d\'état (--text-on-accent-strong)', '--text-on-accent-strong', '--accent-strong', T],
 );
-sur('Aplat du bouton signature (--signature-bg)', '--signature-bg', SURF, C);
+sur('Aplat du bouton signature (--signature-bg)', '--signature-bg', [...SURF, '--surface-hover'], C);
 sur('Aplat du bouton signature survolé (--signature-bg-hover)', '--signature-bg-hover', SURF, C);
-sur('Indicateur d\'état (--accent-strong) contre', '--accent-strong', SURF, C);
+sur('Indicateur d\'état (--accent-strong) contre', '--accent-strong', [...SURF, '--surface-hover'], C);
 sur('Bordure de champ ou de case (--line-strong)', '--line-strong', SURF, C);
-sur('Anneau de focus (--focus)', '--focus', SURF, C);
+sur('Anneau de focus (--focus)', '--focus', [...SURF, '--surface-hover'], C);
 
 // Usages interdits, mesurés pour mémoire : ils n'entrent pas dans le code de sortie.
 const interdits = [

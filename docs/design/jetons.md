@@ -22,8 +22,8 @@ Statut : proposition à valider par le client (voir « Écarts avec la maquette 
    | Nuit | doré `#C7A362` | bleu nuit `#081F32` | bleu nuit | doré clair `#E1CFA3` |
    | Ivoire | bleu nuit `#081F32` | ivoire `#F7F4EF` | doré `#C7A362` | bleu `#0E2A42` |
 
-   Le halo `--shadow-gold-glow` ne s'emploie qu'en nuit ; en ivoire le bouton prend `--shadow-raised-sm`.
-4. **Texte sur aplat doré décoratif** : `--text-on-accent` (bleu nuit), jamais de l'ivoire ni du blanc. `--accent` est un aplat décoratif ; en ivoire il ne porte ni un état ni la limite d'un composant.
+   L'ombre est portée par jeton, sans que le composant lise l'ambiance : `--signature-shadow` et `--signature-shadow-hover` (utilitaires `shadow-signature` et `hover:shadow-signature-hover`) valent le halo doré `--shadow-gold-glow` en nuit, et `--shadow-ivory-sm` puis `--shadow-ivory-md` en ivoire (pas de halo doré autour d'un aplat bleu nuit). Un composant n'écrit jamais `shadow-gold-glow`.
+4. **Texte sur aplat doré décoratif** : `--text-on-accent` (bleu nuit), jamais de l'ivoire ni du blanc. `--accent` est un aplat décoratif ; en ivoire il ne porte ni un état ni la limite d'un composant, et n'est pas interactif : `--accent-hover` y vaut `--accent` (pas de survol doré). Une puce ou une étiquette cliquable en ivoire utilise `--accent-strong` ou `--signature-*`.
 5. **Indicateur d'état : `--accent-strong`** (case cochée, onglet actif, barre de progression, jour sélectionné du `DatePicker`, étape en cours). Il vaut le doré en nuit et le bleu nuit en ivoire (3:1 minimum contre la surface), avec `--text-on-accent-strong` pour le libellé qu'il porte. **`--accent` n'est jamais seul porteur d'un état en ivoire.**
 6. **Bordure de composant** (champ, case, sélecteur) : `--line-strong` (3:1 minimum). `--line` et `--line-soft` sont décoratifs (séparateurs, cadres de cartes) et ne doivent pas être la seule marque d'un composant interactif.
 7. **Focus** : `--focus`, anneau de 2 px au moins avec un décalage, jamais supprimé. Il est doré en nuit, bleu foncé en ivoire.
@@ -47,7 +47,6 @@ Statut : proposition à valider par le client (voir « Écarts avec la maquette 
 | `--color-gold-200` | `#EBDDBD` | Reflet clair, décor, dérivé |
 | `--color-gold-300` | `#E1CFA3` | Survol du doré en nuit, dérivé |
 | `--color-gold-500` | `#C7A362` | **Doré de marque** : fond du bouton en nuit, décor, texte sur nuit ; avion et filet du bouton en ivoire |
-| `--color-gold-600` | `#A5833F` | Survol de l'aplat doré décoratif en ivoire, dérivé |
 | `--color-gold-700` | `#7F6228` | **Doré foncé** : surtitres, liens, accents de titres et icônes dorés sur ivoire, dérivé |
 | `--color-ivory-25` | `#FCFAF7` | Cartes en ambiance ivoire, dérivé |
 | `--color-ivory-50` | `#F7F4EF` | **Ivoire de marque** : fond ivoire, texte sur nuit |
@@ -71,7 +70,7 @@ Les gris portent le nom `steel` pour ne pas se mêler à la palette `slate` de T
 | `--font-serif` | Cormorant Garamond, Georgia, serif | Titres (provisoire) |
 | `--font-sans` | Manrope, system-ui, sans-serif | Texte, interface (provisoire) |
 | `--font-weight-regular` / `medium` / `semibold` / `bold` | 400 / 500 / 600 / 700 | Cormorant n'est chargée qu'en 400, 500 et 600 |
-| `--text-*`, `--radius-*` | remis à zéro | Seuls les échelons de ces tableaux existent : pas de `text-5xl`, de `rounded-2xl` ni de `rounded-3xl` |
+| `--text-*`, `--radius-*` | remis à zéro | Seuls les échelons de ces tableaux existent : pas de `text-5xl`, de `rounded-2xl` ni de `rounded-3xl`. `rounded` sans suffixe disparaît aussi (la variable `--radius` de compatibilité est effacée). `rounded-sm` à `rounded-xl` prennent les valeurs du projet, pas celles de Tailwind (sm 8 px au lieu de 4, md 12 au lieu de 6, lg 16 au lieu de 8, xl 22 au lieu de 12) : ne pas recopier un exemple Tailwind tel quel |
 | `--text-xs` | 0,75 rem (12 px), interligne 1,5 | Surtitre, mentions |
 | `--text-sm` | 0,875 rem (14 px), 1,5 | Libellés, aide, tags |
 | `--text-base` | 1 rem (16 px), 1,6 | Corps de texte |
@@ -95,7 +94,7 @@ Les gris portent le nom `steel` pour ne pas se mêler à la palette `slate` de T
 | `--radius-xs` / `sm` / `md` / `lg` / `xl` / `pill` | 4 / 8 / 12 / 16 / 22 px / pilule | Étiquettes, champs, cartes, grandes cartes, pilule flottante, boutons |
 | `--shadow-night-sm` / `md` / `lg` | noir 25 %, 35 %, 45 % | Ombres brutes sur fond nuit |
 | `--shadow-ivory-sm` / `md` / `lg` | bleu foncé 6 à 16 % | Ombres brutes sur fond ivoire |
-| `--shadow-gold-glow` / `-hover` | doré 28 % / 40 % | Halo du bouton signature |
+| `--shadow-gold-glow` / `-hover` | doré 28 % / 40 % | Halo brut du bouton signature en nuit, lu par `--signature-shadow` |
 
 ### Animations
 
@@ -125,11 +124,12 @@ Les gris portent le nom `steel` pour ne pas se mêler à la palette `slate` de T
 | `--text-on-accent` | Texte posé sur un aplat doré | navy-900 | navy-900 |
 | `--text-placeholder` | Texte indicatif de champ | steel-400 | steel-600 |
 | `--accent` | Aplat doré décoratif (forme) | gold-500 | gold-500 (décor seulement) |
-| `--accent-hover` | Aplat doré au survol | gold-300 | gold-600 |
+| `--accent-hover` | Aplat doré au survol | gold-300 | = `--accent` (non interactif) |
 | `--accent-strong` | Indicateur d'état d'un composant (règle 5) | gold-500 | **navy-900** |
 | `--text-on-accent-strong` | Libellé posé sur `--accent-strong` | navy-900 | ivory-50 |
 | `--signature-bg` / `--signature-bg-hover` | Fond du bouton signature, au repos et au survol | gold-500 / gold-300 | **navy-900 / navy-800** |
 | `--signature-text` | Libellé du bouton signature | navy-900 | **ivory-50** |
+| `--signature-shadow` / `--signature-shadow-hover` | Ombre du bouton signature | halo doré | ombre ivoire sm / md |
 | `--signature-icon` | Avion et filet du bouton signature | navy-900 | **gold-500** |
 | `--accent-on-surface` | Surtitre, lien, accent de titre et icône dorés | gold-500 | **gold-700** |
 | `--link` / `--link-hover` | Liens | gold-500 / gold-300 | gold-700 / navy-900 |
@@ -140,7 +140,7 @@ Les gris portent le nom `steel` pour ne pas se mêler à la palette `slate` de T
 | `--danger` / `--success` / `--warning` | Messages d'état | niveaux 300 | niveaux 700 |
 | `--elevation-sm` / `md` / `lg` | Ombres de l'ambiance | night | ivory |
 
-Les jetons sémantiques de couleur sont exposés en utilitaires Tailwind : `bg-surface`, `bg-surface-raised`, `bg-surface-hover`, `text-content`, `text-content-muted`, `text-placeholder`, `text-accent-text`, `bg-accent`, `bg-accent-strong`, `text-on-accent-strong`, `bg-signature`, `hover:bg-signature-hover`, `text-on-signature`, `text-signature-icon`, `text-link`, `hover:text-link-hover`, `text-on-accent`, `border-line`, `border-line-strong`, `ring-focus`, `text-danger`, et les ombres `shadow-raised-sm|md|lg`. Les ombres sémantiques se nomment `--elevation-*` (et non `--shadow-*`) pour ne pas entrer en conflit avec `shadow-md` de Tailwind. Les durées s'emploient en `duration-(--duration-base)` (règle 10). Tous ces utilitaires ont été vérifiés en compilant `tokens.css` avec Tailwind 4.3.3.
+Les jetons sémantiques de couleur sont exposés en utilitaires Tailwind : `bg-surface`, `bg-surface-raised`, `bg-surface-hover`, `text-content`, `text-content-muted`, `text-placeholder`, `text-accent-text`, `bg-accent`, `bg-accent-strong`, `text-on-accent-strong`, `bg-signature`, `hover:bg-signature-hover`, `shadow-signature`, `hover:shadow-signature-hover`, `text-on-signature`, `text-signature-icon`, `text-link`, `hover:text-link-hover`, `text-on-accent`, `border-line`, `border-line-strong`, `ring-focus`, `text-danger`, et les ombres `shadow-raised-sm|md|lg`. Les ombres sémantiques se nomment `--elevation-*` (et non `--shadow-*`) pour ne pas entrer en conflit avec `shadow-md` de Tailwind. Les durées s'emploient en `duration-(--duration-base)` (règle 10). Tous ces utilitaires ont été vérifiés en compilant `tokens.css` avec Tailwind 4.3.3.
 
 ## 5. Mouvement réduit
 
@@ -177,18 +177,22 @@ Tous les couples prévus (texte sur surface, carte, zone en creux et carte survo
 | Lien survolé (--link-hover) sur surface | `#E1CFA3` | `#081F32` | 10,90:1 | 4,50:1 | AA |
 | Lien survolé (--link-hover) sur carte | `#E1CFA3` | `#0E2A42` | 9,56:1 | 4,50:1 | AA |
 | Lien survolé (--link-hover) sur zone en creux | `#E1CFA3` | `#051521` | 12,02:1 | 4,50:1 | AA |
+| Lien survolé (--link-hover) sur carte survolée | `#E1CFA3` | `#16384F` | 7,97:1 | 4,50:1 | AA |
 | Texte indicatif de champ (--text-placeholder) sur surface | `#8A9AA9` | `#081F32` | 5,81:1 | 4,50:1 | AA |
 | Texte indicatif de champ (--text-placeholder) sur carte | `#8A9AA9` | `#0E2A42` | 5,09:1 | 4,50:1 | AA |
 | Texte indicatif de champ (--text-placeholder) sur zone en creux | `#8A9AA9` | `#051521` | 6,41:1 | 4,50:1 | AA |
 | Message d'erreur (--danger) sur surface | `#F2A38F` | `#081F32` | 8,31:1 | 4,50:1 | AA |
 | Message d'erreur (--danger) sur carte | `#F2A38F` | `#0E2A42` | 7,29:1 | 4,50:1 | AA |
 | Message d'erreur (--danger) sur zone en creux | `#F2A38F` | `#051521` | 9,17:1 | 4,50:1 | AA |
+| Message d'erreur (--danger) sur carte survolée | `#F2A38F` | `#16384F` | 6,08:1 | 4,50:1 | AA |
 | Message de succès (--success) sur surface | `#7FCFA6` | `#081F32` | 9,09:1 | 4,50:1 | AA |
 | Message de succès (--success) sur carte | `#7FCFA6` | `#0E2A42` | 7,96:1 | 4,50:1 | AA |
 | Message de succès (--success) sur zone en creux | `#7FCFA6` | `#051521` | 10,02:1 | 4,50:1 | AA |
+| Message de succès (--success) sur carte survolée | `#7FCFA6` | `#16384F` | 6,64:1 | 4,50:1 | AA |
 | Message d'alerte (--warning) sur surface | `#E9C98A` | `#081F32` | 10,53:1 | 4,50:1 | AA |
 | Message d'alerte (--warning) sur carte | `#E9C98A` | `#0E2A42` | 9,23:1 | 4,50:1 | AA |
 | Message d'alerte (--warning) sur zone en creux | `#E9C98A` | `#051521` | 11,61:1 | 4,50:1 | AA |
+| Message d'alerte (--warning) sur carte survolée | `#E9C98A` | `#16384F` | 7,70:1 | 4,50:1 | AA |
 | Libellé du bouton signature (--signature-text) | `#081F32` | `#C7A362` | 7,06:1 | 4,50:1 | AA |
 | Libellé du bouton signature survolé | `#081F32` | `#E1CFA3` | 10,90:1 | 4,50:1 | AA |
 | Avion et filet du bouton signature (--signature-icon), graphique | `#081F32` | `#C7A362` | 7,06:1 | 3,00:1 | AA |
@@ -199,18 +203,21 @@ Tous les couples prévus (texte sur surface, carte, zone en creux et carte survo
 | Aplat du bouton signature (--signature-bg) sur surface | `#C7A362` | `#081F32` | 7,06:1 | 3,00:1 | AA |
 | Aplat du bouton signature (--signature-bg) sur carte | `#C7A362` | `#0E2A42` | 6,19:1 | 3,00:1 | AA |
 | Aplat du bouton signature (--signature-bg) sur zone en creux | `#C7A362` | `#051521` | 7,79:1 | 3,00:1 | AA |
+| Aplat du bouton signature (--signature-bg) sur carte survolée | `#C7A362` | `#16384F` | 5,16:1 | 3,00:1 | AA |
 | Aplat du bouton signature survolé (--signature-bg-hover) sur surface | `#E1CFA3` | `#081F32` | 10,90:1 | 3,00:1 | AA |
 | Aplat du bouton signature survolé (--signature-bg-hover) sur carte | `#E1CFA3` | `#0E2A42` | 9,56:1 | 3,00:1 | AA |
 | Aplat du bouton signature survolé (--signature-bg-hover) sur zone en creux | `#E1CFA3` | `#051521` | 12,02:1 | 3,00:1 | AA |
 | Indicateur d'état (--accent-strong) contre sur surface | `#C7A362` | `#081F32` | 7,06:1 | 3,00:1 | AA |
 | Indicateur d'état (--accent-strong) contre sur carte | `#C7A362` | `#0E2A42` | 6,19:1 | 3,00:1 | AA |
 | Indicateur d'état (--accent-strong) contre sur zone en creux | `#C7A362` | `#051521` | 7,79:1 | 3,00:1 | AA |
+| Indicateur d'état (--accent-strong) contre sur carte survolée | `#C7A362` | `#16384F` | 5,16:1 | 3,00:1 | AA |
 | Bordure de champ ou de case (--line-strong) sur surface | `#6B7C8D` | `#081F32` | 3,91:1 | 3,00:1 | AA |
 | Bordure de champ ou de case (--line-strong) sur carte | `#6B7C8D` | `#0E2A42` | 3,43:1 | 3,00:1 | AA |
 | Bordure de champ ou de case (--line-strong) sur zone en creux | `#6B7C8D` | `#051521` | 4,31:1 | 3,00:1 | AA |
 | Anneau de focus (--focus) sur surface | `#C7A362` | `#081F32` | 7,06:1 | 3,00:1 | AA |
 | Anneau de focus (--focus) sur carte | `#C7A362` | `#0E2A42` | 6,19:1 | 3,00:1 | AA |
 | Anneau de focus (--focus) sur zone en creux | `#C7A362` | `#051521` | 7,79:1 | 3,00:1 | AA |
+| Anneau de focus (--focus) sur carte survolée | `#C7A362` | `#16384F` | 5,16:1 | 3,00:1 | AA |
 
 ### Ambiance ivoire
 
@@ -235,40 +242,47 @@ Tous les couples prévus (texte sur surface, carte, zone en creux et carte survo
 | Lien survolé (--link-hover) sur surface | `#081F32` | `#F7F4EF` | 15,28:1 | 4,50:1 | AA |
 | Lien survolé (--link-hover) sur carte | `#081F32` | `#FCFAF7` | 16,09:1 | 4,50:1 | AA |
 | Lien survolé (--link-hover) sur zone en creux | `#081F32` | `#EFE9DF` | 13,89:1 | 4,50:1 | AA |
+| Lien survolé (--link-hover) sur carte survolée | `#081F32` | `#EFE9DF` | 13,89:1 | 4,50:1 | AA |
 | Texte indicatif de champ (--text-placeholder) sur surface | `#5A6A79` | `#F7F4EF` | 5,07:1 | 4,50:1 | AA |
 | Texte indicatif de champ (--text-placeholder) sur carte | `#5A6A79` | `#FCFAF7` | 5,34:1 | 4,50:1 | AA |
 | Texte indicatif de champ (--text-placeholder) sur zone en creux | `#5A6A79` | `#EFE9DF` | 4,61:1 | 4,50:1 | AA |
 | Message d'erreur (--danger) sur surface | `#A12B1F` | `#F7F4EF` | 6,64:1 | 4,50:1 | AA |
 | Message d'erreur (--danger) sur carte | `#A12B1F` | `#FCFAF7` | 7,00:1 | 4,50:1 | AA |
 | Message d'erreur (--danger) sur zone en creux | `#A12B1F` | `#EFE9DF` | 6,04:1 | 4,50:1 | AA |
+| Message d'erreur (--danger) sur carte survolée | `#A12B1F` | `#EFE9DF` | 6,04:1 | 4,50:1 | AA |
 | Message de succès (--success) sur surface | `#1F6B4A` | `#F7F4EF` | 5,87:1 | 4,50:1 | AA |
 | Message de succès (--success) sur carte | `#1F6B4A` | `#FCFAF7` | 6,18:1 | 4,50:1 | AA |
 | Message de succès (--success) sur zone en creux | `#1F6B4A` | `#EFE9DF` | 5,33:1 | 4,50:1 | AA |
+| Message de succès (--success) sur carte survolée | `#1F6B4A` | `#EFE9DF` | 5,33:1 | 4,50:1 | AA |
 | Message d'alerte (--warning) sur surface | `#8A5A00` | `#F7F4EF` | 5,40:1 | 4,50:1 | AA |
 | Message d'alerte (--warning) sur carte | `#8A5A00` | `#FCFAF7` | 5,69:1 | 4,50:1 | AA |
 | Message d'alerte (--warning) sur zone en creux | `#8A5A00` | `#EFE9DF` | 4,91:1 | 4,50:1 | AA |
+| Message d'alerte (--warning) sur carte survolée | `#8A5A00` | `#EFE9DF` | 4,91:1 | 4,50:1 | AA |
 | Libellé du bouton signature (--signature-text) | `#F7F4EF` | `#081F32` | 15,28:1 | 4,50:1 | AA |
 | Libellé du bouton signature survolé | `#F7F4EF` | `#0E2A42` | 13,40:1 | 4,50:1 | AA |
 | Avion et filet du bouton signature (--signature-icon), graphique | `#C7A362` | `#081F32` | 7,06:1 | 3,00:1 | AA |
 | Avion et filet du bouton signature survolé | `#C7A362` | `#0E2A42` | 6,19:1 | 3,00:1 | AA |
 | Texte sur aplat doré décoratif (--text-on-accent) | `#081F32` | `#C7A362` | 7,06:1 | 4,50:1 | AA |
-| Texte sur aplat doré décoratif survolé | `#081F32` | `#A5833F` | 4,73:1 | 4,50:1 | AA |
+| Texte sur aplat doré décoratif survolé | `#081F32` | `#C7A362` | 7,06:1 | 4,50:1 | AA |
 | Libellé sur indicateur d'état (--text-on-accent-strong) | `#F7F4EF` | `#081F32` | 15,28:1 | 4,50:1 | AA |
 | Aplat du bouton signature (--signature-bg) sur surface | `#081F32` | `#F7F4EF` | 15,28:1 | 3,00:1 | AA |
 | Aplat du bouton signature (--signature-bg) sur carte | `#081F32` | `#FCFAF7` | 16,09:1 | 3,00:1 | AA |
 | Aplat du bouton signature (--signature-bg) sur zone en creux | `#081F32` | `#EFE9DF` | 13,89:1 | 3,00:1 | AA |
+| Aplat du bouton signature (--signature-bg) sur carte survolée | `#081F32` | `#EFE9DF` | 13,89:1 | 3,00:1 | AA |
 | Aplat du bouton signature survolé (--signature-bg-hover) sur surface | `#0E2A42` | `#F7F4EF` | 13,40:1 | 3,00:1 | AA |
 | Aplat du bouton signature survolé (--signature-bg-hover) sur carte | `#0E2A42` | `#FCFAF7` | 14,11:1 | 3,00:1 | AA |
 | Aplat du bouton signature survolé (--signature-bg-hover) sur zone en creux | `#0E2A42` | `#EFE9DF` | 12,17:1 | 3,00:1 | AA |
 | Indicateur d'état (--accent-strong) contre sur surface | `#081F32` | `#F7F4EF` | 15,28:1 | 3,00:1 | AA |
 | Indicateur d'état (--accent-strong) contre sur carte | `#081F32` | `#FCFAF7` | 16,09:1 | 3,00:1 | AA |
 | Indicateur d'état (--accent-strong) contre sur zone en creux | `#081F32` | `#EFE9DF` | 13,89:1 | 3,00:1 | AA |
+| Indicateur d'état (--accent-strong) contre sur carte survolée | `#081F32` | `#EFE9DF` | 13,89:1 | 3,00:1 | AA |
 | Bordure de champ ou de case (--line-strong) sur surface | `#6B7C8D` | `#F7F4EF` | 3,91:1 | 3,00:1 | AA |
 | Bordure de champ ou de case (--line-strong) sur carte | `#6B7C8D` | `#FCFAF7` | 4,12:1 | 3,00:1 | AA |
 | Bordure de champ ou de case (--line-strong) sur zone en creux | `#6B7C8D` | `#EFE9DF` | 3,55:1 | 3,00:1 | AA |
 | Anneau de focus (--focus) sur surface | `#081F32` | `#F7F4EF` | 15,28:1 | 3,00:1 | AA |
 | Anneau de focus (--focus) sur carte | `#081F32` | `#FCFAF7` | 16,09:1 | 3,00:1 | AA |
 | Anneau de focus (--focus) sur zone en creux | `#081F32` | `#EFE9DF` | 13,89:1 | 3,00:1 | AA |
+| Anneau de focus (--focus) sur carte survolée | `#081F32` | `#EFE9DF` | 13,89:1 | 3,00:1 | AA |
 
 ### Usages interdits (non prévus)
 
@@ -293,7 +307,7 @@ Ces valeurs justifient les règles 1, 5 et 8. Elles ne comptent pas dans le code
 | Bleu nuit sur doré | `#081F32` | `#C7A362` | 7,06:1 |
 | Doré sur bleu nuit | `#C7A362` | `#081F32` | 7,06:1 |
 
-## Réponse à la réserve sur l'aplat doré en ivoire
+### Réponse à la réserve sur l'aplat doré en ivoire
 
 L'aplat doré `#C7A362` ne mesure que 2,16:1 contre l'ivoire (2,28:1 sur carte). Décision de design du 5 décembre 2026 : en ivoire, le bouton signature devient bleu nuit avec libellé ivoire, avion et filet dorés (règle 3) ; le doré n'y sert plus de limite de composant. Pour les états (case cochée, onglet actif, jour sélectionné), `--accent-strong` vaut le bleu nuit en ivoire (règle 5). Il n'y a donc plus de couple prévu sous son seuil. Ces décisions seront présentées au client (cahier des charges, section B).
 
