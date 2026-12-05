@@ -123,6 +123,38 @@ const ambiances = { nuit, ivoire };
 const rows = [];
 for (const [name, amb] of Object.entries(ambiances))
   for (const [l, f, b, t] of pairs) rows.push({ amb: name, l, t, ...mesure(amb, f, b) });
+
+// Couples sur fond composite (composants de structure, #14) : un fond translucide
+// posé sur un fond variable, ou une forme décorative sous du texte. Valeurs
+// pires cas : [libellé, ambiance, premier plan, fond, opacité du fond, fond
+// derrière (jeton) ou primitive, seuil].
+// Pilule d'en-tête : toujours nuit, posée sur n'importe quelle page, y compris
+// ivoire ou une photo claire (ivory-25 est le plus clair des jetons).
+const composites = [];
+const pill = (label, fg, alpha, backdrop, t) => composites.push([`${label}, pilule à ${Math.round(alpha * 100)} % sur ${backdrop}`, 'nuit', fg, '--surface-sunken', alpha, backdrop, t]);
+for (const [alpha, backdrop] of [[0.9, '--color-ivory-25'], [0.9, '--color-ivory-50'], [0.95, '--color-ivory-25']]) {
+  pill('Texte courant (--text)', '--text', alpha, backdrop, T);
+  pill('Texte secondaire (--text-muted)', '--text-muted', alpha, backdrop, T);
+  pill('Texte doré (--accent-on-surface)', '--accent-on-surface', alpha, backdrop, T);
+  pill('Texte indicatif (--text-placeholder)', '--text-placeholder', alpha, backdrop, T);
+  pill('Bordure du bouton Connexion (--line-strong)', '--line-strong', alpha, backdrop, C);
+  pill('Souligné de l’entrée active et barre de progression (--accent-strong)', '--accent-strong', alpha, backdrop, C);
+  pill('Anneau de focus (--focus)', '--focus', alpha, backdrop, C);
+}
+// Forme dorée en coin de l'en-tête de page : aplat --accent à 14 % sous le texte.
+for (const amb of ['nuit', 'ivoire'])
+  for (const s of ['--surface', '--surface-sunken'])
+    for (const [l, fg] of [['Texte courant', '--text'], ['Texte secondaire', '--text-muted'], ['Surtitre ou accent de titre doré', '--accent-on-surface'], ['Lien', '--link']])
+      if (!(amb === 'ivoire' && s === '--surface-sunken' && (fg === '--accent-on-surface' || fg === '--link'))) // 4,33:1 : interdit, voir composants-structure.md
+        composites.push([`${l} sur forme dorée à 14 % posée sur ${nom[s]}`, amb, fg, '--accent', 0.14, s, T]);
+const compoRows = composites.map(([l, amb, fg, bg, alpha, back, t]) => {
+  const ambObj = amb === 'nuit' ? nuit : ivoire;
+  const behind = back.startsWith('--color-') ? hexToRgb(prim[back]) : token(ambObj, back);
+  const b = over({ ...token(ambObj, bg), a: alpha }, behind);
+  const f = over(token(ambObj, fg), b);
+  return { amb, l, t, fgHex: hex(f), bgHex: hex(b), r: ratio(f, b) };
+});
+rows.push(...compoRows);
 for (const row of rows) row.ok = row.r >= row.t;
 const refus = interdits.map(([l, name, f, b, t]) => ({ amb: name, l, t, ...mesure(ambiances[name], f, b) }));
 
