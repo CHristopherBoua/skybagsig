@@ -13,7 +13,13 @@ export default defineConfig({
   workers: 1, // captures pleine page lourdes : en parallèle, elles deviennent instables sous charge
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  expect: { timeout: 10_000, toHaveScreenshot: { animations: "allow", maxDiffPixelRatio: 0.01 } },
+  expect: {
+    timeout: 10_000,
+    // Tolérance stricte : avec le seuil par pixel par défaut (0,2) et 1 % de pixels, un changement de
+    // couleur modéré (doré #e1b870 vers #C7A362, par exemple) passait inaperçu. threshold 0,02 détecte
+    // un écart de teinte faible ; 0,1 % de pixels absorbe l'anticrénelage des polices.
+    toHaveScreenshot: { animations: "allow", threshold: 0.02, maxDiffPixelRatio: 0.001 },
+  },
   use: {
     baseURL: `http://localhost:${PORT}`,
     reducedMotion: "reduce",

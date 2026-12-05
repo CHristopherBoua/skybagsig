@@ -6,7 +6,7 @@ Maquette interactive d'un service premium de bagages aériens : achat de kilos s
 
 ## Démarrage
 
-Prérequis : Node.js 22.22.2 ou plus (22.x), ou 24.15 ou plus (`engines` de `package.json`, `.nvmrc` à la racine du dépôt) : Vitest 5, jsdom 31 et axe-core l'exigent. `nvm use` choisit automatiquement cette version, y compris depuis `web/`. Avec fnm, lancer `fnm use` depuis la racine du dépôt : il ne cherche pas le `.nvmrc` dans les dossiers parents.
+Prérequis : Node.js 22.22.2 ou plus (22.x), ou 24.15 ou plus (`engines` de `package.json`, `.nvmrc` à la racine du dépôt) : Vitest 5, jsdom 31 et axe-core l'exigent. Sous Windows, lancer les commandes depuis un chemin dont la lettre de lecteur est en majuscule (`C:\...`) : depuis `c:\...` (Git Bash, certains terminaux d'éditeur), Vitest échoue avec « Vitest failed to find the current suite » sans exécuter aucun test. `nvm use` choisit automatiquement cette version, y compris depuis `web/`. Avec fnm, lancer `fnm use` depuis la racine du dépôt : il ne cherche pas le `.nvmrc` dans les dossiers parents.
 
 ```bash
 npm install
@@ -39,7 +39,7 @@ Playwright lance lui-même le build de production (`npm run build && npm run sta
 | Variable            | Rôle                                                                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `E2E_PORT`          | Port du serveur de test (défaut `3103`). À changer si plusieurs worktrees lancent les tests en même temps : `E2E_PORT=3141 npm run test:e2e`.     |
-| `E2E_REUSE_SERVER`  | `1` pour réutiliser un serveur déjà lancé sur ce port, sinon Playwright en démarre un neuf. Jamais pris en compte en CI. À éviter : le serveur existant peut servir un autre code que celui du worktree. |
+| `E2E_REUSE_SERVER`  | `1` pour réutiliser un serveur déjà lancé sur ce port, sinon Playwright en démarre un neuf. Jamais pris en compte en CI. À éviter : le serveur existant peut servir un autre code que celui du worktree. Si le port est déjà pris, Playwright s'arrête et suggère `reuseExistingServer: true` : ne modifiez pas la config, changez `E2E_PORT` ou définissez `E2E_REUSE_SERVER=1`. |
 
 Première installation, une seule fois, pour télécharger le navigateur (sous Linux, ajouter `--with-deps`) :
 
@@ -47,7 +47,7 @@ Première installation, une seule fois, pour télécharger le navigateur (sous L
 npx playwright install chromium
 ```
 
-`tests/e2e/accueil.spec.ts` vérifie, à chaque largeur : le titre de la page, l'absence de violation axe-core (WCAG 2 A et AA) et une capture pleine page de l'accueil. Les captures de référence sont versionnées dans `tests/e2e/__screenshots__/` ; elles servent de contrôle de non-régression visuelle. Pour les régénérer après un changement d'affichage voulu :
+`tests/e2e/accueil.spec.ts` vérifie, à chaque largeur : le titre de la page, l'absence de violation axe-core (WCAG 2 A et AA) et une capture pleine page de l'accueil, avec une tolérance stricte (`threshold: 0.02`, `maxDiffPixelRatio: 0.001`) pour qu'un changement de couleur modéré soit détecté. Les captures de référence sont versionnées dans `tests/e2e/__screenshots__/` ; elles servent de contrôle de non-régression visuelle. Pour les régénérer après un changement d'affichage voulu :
 
 ```bash
 npx playwright test --update-snapshots
